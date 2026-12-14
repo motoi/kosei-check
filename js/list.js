@@ -117,8 +117,7 @@ function renderReply(rec, r) {
           el('del', {}, '消した文字'), el('mark', { class: 'ins' }, '直した文字'))),
       node,
       el('div', { class: 'row' },
-        el('button', { type: 'button', class: 'btn primary', onclick: (e) => copyText(r.body, e.target) }, '修正後の本文をコピー'),
-        el('button', { type: 'button', class: 'btn ghost', onclick: () => recheck(r.body) }, '修正後をセルフチェックにかける'))));
+        el('button', { type: 'button', class: 'btn primary', onclick: (e) => copyText(r.body, e.target) }, '修正後の本文をコピー'))));
   }
   return card;
 }
@@ -130,6 +129,7 @@ function renderDetail() {
   if (!rec) { $('detail').replaceChildren(); return; }
   const st = statusOf(rec);
   const rs = latestByName(rec.replies || []);
+  const revised = [...rs].reverse().find((r) => r.body);
   const nodes = [
     el('button', { type: 'button', class: 'btn small ghost back', onclick: closeDetail }, '← 一覧に戻る'),
     el('header', { class: 'detail-head' },
@@ -156,7 +156,9 @@ function renderDetail() {
       el('button', {
         type: 'button', class: rec.done ? 'btn' : 'btn primary', onclick: async () => { rec.done = !rec.done; await store.put(rec); render(); },
       }, rec.done ? '完了を取り消す' : '完了にする'),
-      el('button', { type: 'button', class: 'btn', onclick: () => recheck(rec.body) }, '元の本文を直して、もう一度チェック →')),
+      // もう一度チェックは1つだけ。修正後の本文があればそれを、なければ元の本文をセルフチェックに戻す
+      el('button', { type: 'button', class: 'btn', onclick: () => recheck(revised ? revised.body : rec.body) },
+        revised ? '修正後の本文で、もう一度チェック →' : '直して、もう一度チェック →')),
     el('p', { class: 'note' }, '「完了」にするのは依頼した本人です。'),
     el('div', { class: 'danger-zone' },
       el('button', { type: 'button', class: 'link-danger', onclick: () => remove(rec) }, 'この依頼を削除する'),
