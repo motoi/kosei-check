@@ -1,0 +1,63 @@
+/* 確認依頼・校正者・依頼一覧の画面だけで使うスタイル（共通部品は style.css） */
+[hidden] { display: none !important; }
+.page { flex: 1; padding: 24px 32px; display: flex; flex-direction: column; gap: 16px; min-height: 0; }
+.page-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.page-title { margin: 0; font-size: 22px; font-weight: 700; }
+.back-link { font-size: 14px; color: var(--sub, #555); }
+.cols { display: flex; flex-wrap: wrap; gap: 24px; flex: 1; min-height: 0; }
+.col-main { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.col-side { flex: 1 1 420px; max-width: 540px; display: flex; flex-direction: column; gap: 14px; }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field > label, .field > .label { font-size: 15px; font-weight: 700; }
+.field input[type="text"], .field input[type="password"], .field select, .field textarea {
+  font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid #bbb; border-radius: 6px; background: #fff; color: inherit;
+}
+.field textarea { resize: vertical; min-height: 96px; line-height: 1.7; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+.row > .field { flex: 1 1 180px; }
+.check { display: flex; gap: 8px; align-items: center; font-size: 16px; font-weight: 700; }
+.check input { width: 20px; height: 20px; accent-color: #222; }
+
+.preview { border: 1px solid #ccc; border-radius: 8px; padding: 16px 20px; font-size: 16px; line-height: 1.8; white-space: pre-wrap; overflow: auto; max-height: 420px; color: #444; }
+.msg-box { border: 1px solid #222; border-radius: 8px; padding: 14px 16px; font-size: 15px; line-height: 1.8; white-space: pre-wrap; word-break: break-all; }
+.pw { font-family: Menlo, Consolas, monospace; font-size: 20px; letter-spacing: 2px; border: 1px dashed #888; border-radius: 6px; padding: 6px 12px; }
+.soft { background: #f4f4f4; border-radius: 8px; padding: 12px 16px; font-size: 15px; line-height: 1.7; white-space: pre-wrap; }
+.alert { border: 2px solid #222; border-radius: 8px; padding: 14px 16px; font-size: 16px; line-height: 1.7; }
+.verdict { display: flex; gap: 10px; }
+.verdict button { flex: 1; font-size: 17px; padding: 14px 8px; border-radius: 8px; border: 2px solid #222; background: #fff; line-height: 1.4; }
+.verdict button[aria-pressed="true"] { background: #222; color: #fff; }
+.verdict small { display: block; font-size: 13px; }
+
+/* 依頼一覧 */
+.filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.filters button { font-size: 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid #bbb; background: #fff; }
+.filters button[aria-pressed="true"] { background: #222; color: #fff; border-color: #222; }
+.table { border: 1px solid #ccc; border-radius: 8px; overflow-x: auto; font-size: 16px; }
+.trow { display: grid; grid-template-columns: minmax(180px, 2fr) minmax(120px, 1.2fr) minmax(110px, 1fr) minmax(150px, 1.3fr); align-items: center; padding: 12px 16px; border-top: 1px solid #ddd; gap: 8px; min-width: 620px; }
+.trow.head { background: #f4f4f4; font-size: 14px; color: #555; border-top: 0; }
+.trow.item { cursor: pointer; background: #fff; border-left: 0; border-right: 0; border-bottom: 0; font: inherit; text-align: left; width: 100%; }
+.trow.item[aria-current="true"] { background: #fffbe0; }
+.trow.item:hover { background: #fafafa; }
+.detail { border: 1px solid #ccc; border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+.reply { border-top: 1px solid #ddd; padding-top: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
+.reply-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 700; }
+.reply-head time { font-weight: 400; color: #555; font-size: 13px; }
+.diff { border: 1px solid #ddd; border-radius: 6px; padding: 10px 12px; white-space: pre-wrap; line-height: 1.8; max-height: 260px; overflow: auto; }
+.diff del { color: #777; }
+.diff ins { text-decoration: underline 2px; font-weight: 700; }
+.diff .skip { color: #888; }
+
+/* 共通バッジ（style.css 側に用意されたらそちらが優先される想定の控えめな既定） */
+.badge { display: inline-block; white-space: nowrap; font-size: 13px; padding: 2px 10px; border-radius: 999px; border: 1px solid #888; }
+.badge.ok { background: #222; color: #fff; border-color: #222; }
+.badge.back { border: 2px solid #222; font-weight: 700; }
+.badge.wait { border-style: dashed; color: #555; }
+.badge.expired, .badge.done { color: #555; background: #f4f4f4; }
+.row.center { align-items: center; }
+.ml-auto { margin-left: auto; }
+.btn.block { display: block; text-align: center; text-decoration: none; color: inherit; }
+.card.narrow { max-width: 420px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+details.card summary { cursor: pointer; font-weight: 700; }
+.tabs a.tab-link { font-weight: 400; border-bottom-color: transparent; color: var(--sub, #555); }
