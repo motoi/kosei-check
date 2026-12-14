@@ -1,0 +1,16 @@
+/* design.html（部品見本）専用 */
+.guide { width: 100%; max-width: 920px; margin: 0 auto; padding: var(--s6) var(--s5) var(--s7); display: flex; flex-direction: column; gap: var(--s6); }
+.guide section { display: flex; flex-direction: column; gap: var(--s3); }
+.guide .sub { margin-top: calc(-1 * var(--s5)); font-size: var(--t-md); }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--s3); }
+.swatches > div { display: grid; grid-template-columns: 44px 1fr; grid-template-rows: auto auto; column-gap: var(--s3); align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: var(--s3); }
+.swatches b { font-size: var(--t-sm); }
+.swatches code { grid-column: 2; font-size: var(--t-xs); color: var(--ink-2); }
+.sw { grid-row: span 2; width: 44px; height: 44px; border-radius: var(--r-sm); border: 1px solid var(--line); }
+.sw-ink { background: var(--ink); } .sw-ink2 { background: var(--ink-2); } .sw-ink3 { background: var(--ink-3); }
+.sw-line { background: var(--line); } .sw-ground { background: var(--ground); } .sw-mark { background: var(--mark); } .sw-soft { background: var(--mark-soft); }
+.card p { margin: 0; }
+.t22 { font-size: 22px; font-weight: 700; } .t18 { font-size: 18px; } .t16 { font-size: 16px; } .t14 { font-size: 14px; } .t13 { font-size: 13px; color: var(--ink-2); }
+.stack { display: flex; flex-direction: column; gap: var(--s3); max-width: 480px; }
+.guide .jump { cursor: default; }
+.sample-text p { font-size: var(--fs); line-height: 2.2; }

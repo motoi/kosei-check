@@ -142,12 +142,12 @@ function renderIssues() {
   for (const it of issues) {
     if (state.kept.has(it.sig)) { box.append(keptLine(it, KIND_LABEL[it.kind])); continue; }
     const row = el('div', { class: 'card-row' });
-    if (it.fix) row.append(el('button', { class: 'btn small', type: 'button', onclick: () => applyFix(it.fix) }, it.fix.label));
+    if (it.fix) row.append(el('button', { class: 'btn small fix', type: 'button', onclick: () => applyFix(it.fix) }, it.fix.label));
     row.append(el('button', { class: 'btn small ghost', type: 'button', onclick: () => { state.kept.set(it.sig, ''); refresh(); } }, 'このままでよい'));
     box.append(el('div', { class: 'card' },
       el('div', { class: 'card-kind' }, KIND_LABEL[it.kind]),
       el('button', { class: 'jump', type: 'button', onclick: () => select(it), title: '本文のこの場所を選ぶ' },
-        el('b', {}, String(it.no)), it.message),
+        el('b', {}, String(it.no)), el('span', { class: 'jump-text' }, it.message)),
       row));
   }
   if (!issues.length && ta.value.trim()) box.append(el('p', { class: 'empty' }, '日程と日本語の指摘はありません'));
@@ -204,8 +204,9 @@ function renderSummary() {
   const left = fixLeft + urlLeft + nounLeft;
   $('noun-count').textContent = `${nouns.length - nounLeft}/${nouns.length}`;
   const hasText = ta.value.trim().length > 0;
+  $('summary').classList.toggle('all-done', hasText && left === 0);
   if (!hasText) $('summary').textContent = '';
-  else if (left === 0) $('summary').textContent = 'すべて片付きました';
+  else if (left === 0) $('summary').textContent = '✓ すべて片付きました';
   else {
     const parts = [];
     if (fixLeft) parts.push(`要修正 ${fixLeft}`);

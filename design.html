@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>デザインの決まりごと｜校正チェック</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/design.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>校正チェック</div>
+  <nav class="tabs" aria-label="画面">
+    <a href="./">セルフチェック</a>
+    <a href="design.html" aria-current="page">デザインの決まりごと</a>
+  </nav>
+</header>
+
+<main class="guide">
+  <h1 class="h-page">デザインの決まりごと</h1>
+  <p class="sub">すべての画面はこの部品と変数（css/style.css）で作ります。色は白・黒・グレー・黄色だけ。黄色は「直すところ」の印にだけ使います。</p>
+
+  <section>
+    <h2 class="h">色</h2>
+    <div class="swatches">
+      <div><i class="sw sw-ink"></i><b>文字・主ボタン</b><code>--ink #1a1a1a</code></div>
+      <div><i class="sw sw-ink2"></i><b>補足の文字</b><code>--ink-2 #4d4d4d</code></div>
+      <div><i class="sw sw-ink3"></i><b>無効の文字</b><code>--ink-3 #757575</code></div>
+      <div><i class="sw sw-line"></i><b>枠線</b><code>--line #d6d6d6</code></div>
+      <div><i class="sw sw-ground"></i><b>画面の地</b><code>--ground #f5f5f2</code></div>
+      <div><i class="sw sw-mark"></i><b>要修正・注意</b><code>--mark #ffe14d</code></div>
+      <div><i class="sw sw-soft"></i><b>注意の面</b><code>--mark-soft #fff5bf</code></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="h">文字</h2>
+    <div class="card">
+      <p class="t22">22px 画面の見出し・本文「大」</p>
+      <p class="t18">18px 本文（標準）・カードの見出し</p>
+      <p class="t16">16px ボタン・指摘文・一覧</p>
+      <p class="t14">14px 補足・小ボタン・入力欄の理由</p>
+      <p class="t13">13px 注記（これより小さくしない。本文上の小ラベルだけ11px）</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="h">ボタン</h2>
+    <div class="card">
+      <div class="card-row">
+        <button class="btn primary" type="button">確認を依頼する →</button>
+        <button class="btn" type="button">本文をコピー</button>
+        <button class="btn fix" type="button">「見られる」に直す</button>
+        <button class="btn ghost" type="button">このままでよい</button>
+        <button class="btn primary" type="button" disabled>確認を依頼する →</button>
+      </div>
+      <div class="card-row">
+        <button class="btn small" type="button">小さいボタン</button>
+        <button class="btn large primary" type="button">大きいボタン</button>
+        <span class="seg"><button type="button">小</button><button type="button" class="on">中</button><button type="button">大</button></span>
+      </div>
+      <p class="note">黒＝その画面でいちばん大事な操作（1画面に1つ）。黄色＝本文を直す操作。点線＝まだ押せない（理由を下に書く）。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="h">状態のバッジ</h2>
+    <div class="card">
+      <div class="card-row">
+        <span class="badge wait">確認待ち</span>
+        <span class="badge back">差し戻し</span>
+        <span class="badge ok">OK</span>
+        <span class="badge expired">期限切れ</span>
+        <span class="badge plain">下書き</span>
+      </div>
+      <p class="note">色だけに頼らず、言葉と線の形（点線・塗り）でも区別できるようにしています。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="h">依頼一覧の行（例）</h2>
+    <div class="list">
+      <div class="list-row">
+        <span class="badge back">差し戻し</span>
+        <div class="grow"><div class="list-title">【ご案内】年次報告会の日程について</div><div class="list-meta">12月14日 送信 ・ 返信 1件（鈴木）</div></div>
+        <button class="btn small fix" type="button">返信を見る</button>
+      </div>
+      <div class="list-row">
+        <span class="badge wait">確認待ち</span>
+        <div class="grow"><div class="list-title">入試説明会 会場変更のお知らせ</div><div class="list-meta">12月13日 送信 ・ 返信なし</div></div>
+        <button class="btn small ghost" type="button">リンクをコピー</button>
+      </div>
+      <div class="list-row">
+        <span class="badge ok">OK</span>
+        <div class="grow"><div class="list-title">研究室見学の受付について</div><div class="list-meta">12月12日 送信 ・ OK（高橋）</div></div>
+        <button class="btn small ghost" type="button">削除</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="h">指摘カード</h2>
+    <div class="stack">
+      <div class="card">
+        <div class="card-kind">日程</div>
+        <div class="jump"><b>1</b><span>2027年1月15日は金曜日です（本文は木曜日）</span></div>
+        <div class="card-row"><button class="btn small fix" type="button">（金）に直す</button><button class="btn small ghost" type="button">このままでよい</button></div>
+      </div>
+      <div class="card done">
+        <div class="card-kind">日本語</div>
+        <div class="card-row"><span>✓ このままにしました：見れる</span><button class="btn small ghost right" type="button">元に戻す</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="h">入力欄・お知らせ</h2>
+    <div class="card">
+      <div><label class="label" for="g1">見てほしいポイント</label><textarea id="g1" class="textarea" rows="3" placeholder="例：日時と会場名を特に見てください"></textarea></div>
+      <div><label class="label" for="g2">あなたの名前（返信に表示）</label><input id="g2" class="input" type="text" placeholder="例：鈴木"></div>
+      <div class="callout">このリンクを知っている人は本文を読めます。Teamsで確認してほしい人にだけ送ってください。</div>
+      <div class="callout plain">本文はこのブラウザの外に送られません。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="h">本文の印</h2>
+    <div class="card sample-text">
+      <p>日時：<span class="m-fix has-num" data-num="1">2027年1月15日（木）</span>14:00〜</p>
+      <p><span class="m-noun has-tag" data-tag="人名">山田 太郎</span>様　<span class="m-noun has-tag" data-tag="組織">AK大学</span></p>
+      <div class="legend"><span><i class="key key-fix"></i>要修正（黄色）</span><span><i class="key key-noun"></i>固有名詞（黒枠）</span></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
