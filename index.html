@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src *; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>校正チェック</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">校正チェック</div>
+  <nav class="tabs" aria-label="画面">
+    <a href="./" aria-current="page">セルフチェック</a>
+    <span class="tab-disabled" title="次のステップで作ります">依頼一覧</span>
+  </nav>
+  <div class="pill">本文はこのブラウザの外に送られません</div>
+</header>
+
+<main class="layout">
+  <section class="editor-col" aria-label="本文">
+    <div class="editor-head">
+      <div>
+        <h1 class="h">本文（メールやTeamsの文面）</h1>
+        <p class="sub">貼り付けると自動でチェックします。ここで直接書き換えられます</p>
+      </div>
+      <div class="sizes" role="group" aria-label="文字の大きさ">
+        <span>文字</span>
+        <button type="button" data-size="15" aria-label="文字を小さく">小</button>
+        <button type="button" data-size="18" aria-label="文字を標準に" class="on">中</button>
+        <button type="button" data-size="22" aria-label="文字を大きく">大</button>
+      </div>
+      <button type="button" id="clear" class="btn">クリア</button>
+    </div>
+
+    <div class="editor" id="editor">
+      <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+      <textarea id="text" spellcheck="false" aria-label="本文" placeholder="ここにメールやチャットの本文を貼り付けてください"></textarea>
+      <button type="button" id="eye" class="eye" aria-pressed="true" aria-label="ハイライトと囲みを隠す" title="ハイライトと囲みを隠す">
+        <svg class="eye-on" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        <svg class="eye-off" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7c2 0 3.8.6 5.2 1.5M22 12s-3.5 7-10 7c-2 0-3.8-.6-5.2-1.5"/><path d="M3 3l18 18"/></svg>
+      </button>
+    </div>
+
+    <div class="legend">
+      <span><i class="key key-fix"></i>要修正</span>
+      <span><i class="key key-noun"></i>固有名詞（人名・組織・場所：目で確認）</span>
+    </div>
+  </section>
+
+  <section class="result-col" aria-label="チェック結果">
+    <div class="result-head">
+      <h2 class="h">チェック結果</h2>
+      <div id="summary" class="summary" aria-live="polite"></div>
+    </div>
+    <div class="bar"><div id="bar"></div></div>
+
+    <div id="issues" class="issues"></div>
+
+    <div class="card" id="url-card" hidden>
+      <div class="card-kind">URL</div>
+      <div id="urls"></div>
+      <button type="button" id="probe" class="btn small">URLを確かめる</button>
+      <p class="note">確かめるときは、URLだけをリンク先に問い合わせます（本文は送りません）</p>
+    </div>
+
+    <div class="card" id="noun-card" hidden>
+      <div class="card-kind">固有名詞：目で確認してチェック（<span id="noun-count"></span>）</div>
+      <div id="nouns" class="noun-grid"></div>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="copy" class="btn">本文をコピー</button>
+      <button type="button" id="request" class="btn primary" disabled>確認を依頼する →</button>
+    </div>
+    <p id="request-note" class="note center"></p>
+  </section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
