@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src *; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>保存と復元｜校正チェック</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/flow.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>校正チェック</div>
+  <nav class="tabs" aria-label="画面">
+    <a href="./" class="tab-link">セルフチェック</a>
+    <a href="list.html" class="tab-link">依頼一覧</a>
+    <a href="help.html" class="tab-link">使い方</a>
+    <a href="backup.html" aria-current="page">保存と復元</a>
+  </nav>
+</header>
+<main class="page help">
+  <h1 class="page-title">依頼一覧の保存と復元</h1>
+  <p class="lead">依頼一覧は、サーバーではなく、いま使っているブラウザの中にだけ保存されています。別のPCやブラウザに移るときや、万一に備えておきたいときは、一覧をファイルに書き出して保存し、移った先で読み込んで復元します。</p>
+
+  <section class="help-sec">
+    <h2 class="h">どこで操作するか</h2>
+    <img src="img/help-backup.png" alt="依頼一覧画面の下にある「別のPCやブラウザに一覧を引き継ぐ」を開いたところ。「一覧を書き出す」と「書き出したファイルを読み込む」のボタンがある" width="1280" height="600" loading="lazy">
+    <ul>
+      <li>上のタブで「依頼一覧」を開きます。</li>
+      <li>一覧の下にある「別のPCやブラウザに一覧を引き継ぐ」を押すと開きます（ふだんは閉じています）。</li>
+      <li>中に「一覧を書き出す」（保存）と「書き出したファイルを読み込む」（復元）の2つのボタンがあります。</li>
+    </ul>
+  </section>
+
+  <section class="help-sec">
+    <h2 class="h">保存する（書き出す）</h2>
+    <ol>
+      <li>今まで使っていたブラウザで「依頼一覧」を開きます。</li>
+      <li>「別のPCやブラウザに一覧を引き継ぐ」を開き、「一覧を書き出す」を押します。</li>
+      <li>ファイルがダウンロードフォルダに保存されます。</li>
+    </ol>
+  </section>
+
+  <section class="help-sec">
+    <h2 class="h">復元する（読み込む）</h2>
+    <ol>
+      <li>書き出したファイルを、使いたいPCに移します（USBメモリなど）。</li>
+      <li>新しいブラウザで同じツールのアドレスを開き、「依頼一覧」を開きます。</li>
+      <li>「別のPCやブラウザに一覧を引き継ぐ」を開き、「書き出したファイルを読み込む」を押して、そのファイルを選びます。「○件を読み込みました」と出れば完了です。いまの一覧に追加されるので、すでにある依頼が消えることはありません。</li>
+      <li>一覧が戻ったのを確かめたら、ファイルは消してください。</li>
+    </ol>
+  </section>
+
+  <section class="help-sec">
+    <h2 class="h">知っておくこと</h2>
+    <ul>
+      <li><b>書き出したファイルには、依頼を開くための鍵と本文が入っています。</b>人に渡したり、共有フォルダやメールで送ったりしないでください。</li>
+      <li>ブラウザの「閲覧データを削除」をすると、依頼一覧も消えます。消す前に書き出しておけば、あとで読み込んで戻せます。</li>
+      <li>ツールの機能を更新しても、依頼一覧は消えません。一覧はツールのアドレス（motoi.github.io）ごとに保存されているためです。</li>
+      <li>ツールが別のアドレスに引っ越すと、新しいアドレスでは一覧が空になります。引っ越しの前に書き出しておき、新しいアドレスで読み込めば元に戻せます。</li>
+      <li>復元できるのは、書き出した時点の一覧です。書き出したあとに出した依頼は入りません。返信は、読み込んだあとに自動で届きます（リンクの期限が切れていなければ）。</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

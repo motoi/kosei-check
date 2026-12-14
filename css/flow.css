@@ -20,7 +20,7 @@
 .check input { width: 20px; height: 20px; accent-color: #222; }
 
 .preview { border: 1px solid #ccc; border-radius: 8px; padding: 16px 20px; font-size: 16px; line-height: 1.8; white-space: pre-wrap; overflow: auto; max-height: 420px; color: #444; }
-.msg-box { border: 1px solid #222; border-radius: 8px; padding: 14px 16px; font-size: 15px; line-height: 1.8; white-space: pre-wrap; word-break: break-all; }
+.msg-box { border: 1px solid #222; border-radius: 8px; padding: 14px 16px; font-size: 15px; line-height: 1.8; white-space: pre-wrap; word-break: break-all; max-height: 240px; overflow: auto; }
 .pw { font-family: Menlo, Consolas, monospace; font-size: 20px; letter-spacing: 2px; border: 1px dashed #888; border-radius: 6px; padding: 6px 12px; }
 .soft { background: #f4f4f4; border-radius: 8px; padding: 12px 16px; font-size: 15px; line-height: 1.7; white-space: pre-wrap; }
 .alert { border: 2px solid #222; border-radius: 8px; padding: 14px 16px; font-size: 16px; line-height: 1.7; }
@@ -61,3 +61,11 @@
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 details.card summary { cursor: pointer; font-weight: 700; }
 .tabs a.tab-link { font-weight: 400; border-bottom-color: transparent; color: var(--sub, #555); }
+
+/* 使い方 */
+.help { max-width: 980px; width: 100%; margin: 0 auto; }
+.help .lead { margin: 0; font-size: 17px; line-height: 1.8; }
+.help-sec { display: flex; flex-direction: column; gap: 10px; padding-top: 8px; }
+.help-sec img { width: 100%; height: auto; border: 1px solid #ccc; border-radius: 8px; }
+.help-sec ul, .help-sec ol, .toc ol { margin: 0; padding-left: 1.4em; font-size: 16px; line-height: 1.9; }
+#req-info { flex: 1 1 240px; min-width: 0; }
