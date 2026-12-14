@@ -11,12 +11,12 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">校正チェック</div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>校正チェック</div>
   <nav class="tabs" aria-label="画面">
     <a href="./" aria-current="page">セルフチェック</a>
     <a href="list.html" class="tab-link">依頼一覧</a>
   </nav>
-  <div class="pill">本文はこのブラウザの外に送られません</div>
+  <div class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>本文はこのブラウザの外に送られません</div>
 </header>
 
 <main class="layout">
@@ -28,9 +28,11 @@
       </div>
       <div class="sizes" role="group" aria-label="文字の大きさ">
         <span>文字</span>
+        <span class="seg">
         <button type="button" data-size="15" aria-label="文字を小さく">小</button>
         <button type="button" data-size="18" aria-label="文字を標準に" class="on">中</button>
         <button type="button" data-size="22" aria-label="文字を大きく">大</button>
+        </span>
       </div>
       <button type="button" id="clear" class="btn">クリア</button>
     </div>
