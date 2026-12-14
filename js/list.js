@@ -47,7 +47,7 @@ function renderRows() {
     const names = latestByName(rec.replies || []).map((r) => r.name);
     return el('button', {
       type: 'button', class: 'trow item', role: 'row', 'aria-current': String(selected === rec.id),
-      onclick: () => { selected = rec.id; render(); },
+      onclick: () => { location.hash = `r=${rec.id}`; },
     },
     el('div', { role: 'cell' }, el('b', {}, rec.title)),
     el('div', { role: 'cell' }, names.length ? `${names.join('・')}（${names.length}人）` : 'まだなし'),
@@ -56,48 +56,29 @@ function renderRows() {
   }));
 }
 
-function renderDiff(before, after) {
-  const box = el('div', { class: 'diff' });
-  for (const part of diffChars(before, after)) {
-    if (part.type === 'del') box.append(el('del', {}, part.text));
-    else if (part.type === 'ins') box.append(el('ins', {}, part.text));
-    else if (part.text.length > 60) {
-      // 変わっていない長い部分は前後だけ見せる
-      box.append(part.text.slice(0, 25), el('span', { class: 'skip' }, ' … '), part.text.slice(-25));
-    } else box.append(part.text);
-  }
-  return box;
-}
-
-// 修正版は「変わったところ」と「全文」を切り替えて見せる。全文はそのまま選んで自分でコピーできる
+// 修正版は「変わったところ」と「修正版の全文」を左右に並べる。全文はそのまま選んで自分でコピーできる
 function renderRevised(before, after) {
-  const wrap = el('div', { class: 'revised' });
-  const diffBox = renderDiff(before, after);
+  const diffBox = el('div', { class: 'diff' });
+  for (const part of diffChars(before, after)) {
+    if (part.type === 'del') diffBox.append(el('del', {}, part.text));
+    else if (part.type === 'ins') diffBox.append(el('ins', {}, part.text));
+    else diffBox.append(part.text);
+  }
   const fullBox = el('div', { class: 'diff full', tabindex: '0', 'aria-label': '修正版の全文' }, after);
-  const tabs = el('div', { class: 'seg', role: 'group', 'aria-label': '修正版の見せ方' });
-  const show = (full) => {
-    tabs.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === (full ? 1 : 0))));
-    wrap.replaceChildren(tabs, full ? fullBox : diffBox);
-  };
-  tabs.append(
-    el('button', { type: 'button', onclick: () => show(false) }, '変わったところ'),
-    el('button', { type: 'button', onclick: () => show(true) }, '修正版の全文'));
-  // 省略した「…」を押しても全文に切り替える
-  diffBox.querySelectorAll('.skip').forEach((s) => {
-    s.setAttribute('role', 'button');
-    s.setAttribute('title', '全文を表示');
-    s.addEventListener('click', () => show(true));
-  });
-  show(false);
-  return wrap;
+  return el('div', { class: 'revised' },
+    el('div', { class: 'pane' }, el('div', { class: 'pane-h' }, '変わったところ（取り消し線が元、下線が直した文字）'), diffBox),
+    el('div', { class: 'pane' }, el('div', { class: 'pane-h' }, '修正版の全文'), fullBox));
 }
 
 function renderDetail() {
   const rec = items.find((r) => r.id === selected);
-  if (!rec) { $('detail').replaceChildren(el('p', { class: 'empty' }, '左の一覧から依頼を選んでください')); return; }
+  // 1件を選んだら一覧を隠して、詳細を画面いっぱいに出す
+  document.querySelector('.cols').classList.toggle('detail-mode', !!rec);
+  if (!rec) { $('detail').replaceChildren(); return; }
   const st = statusOf(rec);
   const rs = latestByName(rec.replies || []);
   const nodes = [
+    el('button', { type: 'button', class: 'btn small ghost back', onclick: closeDetail }, '← 一覧に戻る'),
     el('div', { class: 'card-kind' }, '選んだ依頼'),
     el('div', { class: 'h' }, rec.title),
     el('div', { class: 'note' }, `${fmtDate(rec.createdAt)} に依頼 ・ リンクの期限 ${fmtDate(rec.expiresAt)}${rec.hasPassword ? ' ・ パスワードあり' : ''}`),
@@ -146,9 +127,23 @@ async function remove(rec) {
     if (e.status !== 404 && !confirm(`サーバーで消せませんでした（${e.message}）。この一覧からだけ消しますか？`)) return;
   }
   await store.remove(rec.id);
-  if (selected === rec.id) selected = null;
+  if (selected === rec.id) closeDetail();
   await reloadLocal();
 }
+
+function closeDetail() {
+  if (location.hash) history.pushState(null, '', location.pathname + location.search);
+  selected = null;
+  render();
+}
+
+function readHash() {
+  const m = location.hash.match(/^#r=(.+)$/);
+  selected = m ? decodeURIComponent(m[1]) : null;
+}
+window.addEventListener('hashchange', () => { readHash(); render(); window.scrollTo(0, 0); });
+window.addEventListener('popstate', () => { readHash(); render(); });
+readHash();
 
 function render() {
   renderFilters();

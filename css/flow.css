@@ -46,12 +46,19 @@
 .diff { border: 1px solid #ddd; border-radius: 6px; padding: 10px 12px; white-space: pre-wrap; line-height: 1.8; max-height: 260px; overflow: auto; }
 .diff del { color: #777; }
 .diff ins { text-decoration: underline 2px; font-weight: 700; }
-.diff .skip { color: #888; cursor: pointer; text-decoration: underline dotted; }
-.diff.full { max-height: 420px; user-select: text; }
-.revised { display: flex; flex-direction: column; gap: 6px; }
-.seg { display: inline-flex; align-self: flex-start; border: 1px solid #222; border-radius: 999px; overflow: hidden; }
-.seg button { font: inherit; font-size: 13px; padding: 4px 12px; border: 0; background: #fff; color: #222; cursor: pointer; }
-.seg button[aria-pressed="true"] { background: #222; color: #fff; font-weight: 700; }
+.diff.full { user-select: text; }
+.revised { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.revised .pane-h { font-size: 13px; color: #555; font-weight: 700; margin-bottom: 4px; }
+.detail .back { align-self: flex-start; }
+
+/* 1件を選んだら一覧を隠して、詳細を画面いっぱいに出す */
+.col-side:has(#detail:empty) { display: none; }
+.cols.detail-mode .col-main { display: none; }
+.cols.detail-mode .col-side { max-width: none; flex-basis: 100%; }
+.cols.detail-mode .detail { padding: 24px 28px; }
+.cols.detail-mode .detail > .h { font-size: 22px; }
+.cols.detail-mode .diff { max-height: none; font-size: 16px; }
+@media (max-width: 760px) { .revised { grid-template-columns: 1fr; } }
 
 /* 共通バッジ（style.css 側に用意されたらそちらが優先される想定の控えめな既定） */
 .badge { display: inline-block; white-space: nowrap; font-size: 13px; padding: 2px 10px; border-radius: 999px; border: 1px solid #888; }
