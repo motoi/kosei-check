@@ -5,7 +5,7 @@ compatibility_date = "2026-12-01"
 [vars]
 ALLOWED_ORIGINS = "https://motoi.github.io"
 
-# `npx wrangler kv namespace create KOSEI` で出た id を入れる
+# KV namespace KOSEI（npx wrangler kv namespace create KOSEI で作成）
 [[kv_namespaces]]
 binding = "KOSEI"
-id = "REPLACE_WITH_KV_ID"
+id = "94a4a8822ef74232a6a315f5348afb46"
