@@ -151,7 +151,8 @@ function renderIssues() {
         el('b', {}, String(it.no)), el('span', { class: 'jump-text' }, it.message)),
       row));
   }
-  if (!issues.length && ta.value.trim()) box.append(el('p', { class: 'empty' }, '日程と日本語の指摘はありません'));
+  if (!ta.value.trim()) box.append(el('p', { class: 'empty' }, '左に本文を貼り付けると、日付・曜日のずれや言葉づかいを自動でチェックして、直すところをここに並べます。'));
+  else if (!issues.length) box.append(el('p', { class: 'empty' }, '日程と日本語の指摘はありません'));
 }
 
 function renderUrls() {
@@ -202,7 +203,6 @@ function renderSummary() {
   const fixLeft = issues.filter((i) => !state.kept.has(i.sig)).length;
   const urlLeft = urls.filter(urlNeedsWork).length;
   const nounLeft = nouns.filter((x) => !state.nounsOk.has(x.sig)).length;
-  const total = issues.length + urls.length + nouns.length;
   const left = fixLeft + urlLeft + nounLeft;
   $('noun-count').textContent = `${nouns.length - nounLeft}/${nouns.length}`;
   const hasText = ta.value.trim().length > 0;
@@ -216,10 +216,9 @@ function renderSummary() {
     if (nounLeft) parts.push(`目で確認 ${nounLeft}`);
     $('summary').textContent = `${parts.join(' ・ ')} が残っています`;
   }
-  $('bar').style.width = total ? `${Math.round(((total - left) / total) * 100)}%` : '0%';
   const ready = hasText && left === 0;
   $('request').disabled = !ready;
-  $('request-note').textContent = !hasText ? '' : ready ? '' : `残り ${left} 件を片付けると依頼できます`;
+  $('request-note').textContent = !hasText ? '本文を貼り付けると、直すところがここに出ます' : ready ? '' : `残り ${left} 件を片付けると依頼できます`;
 }
 
 function refresh() {

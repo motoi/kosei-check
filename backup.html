@@ -23,21 +23,19 @@
   <h1 class="page-title">依頼一覧の保存と復元</h1>
   <p class="lead">依頼一覧は、サーバーではなく、いま使っているブラウザの中にだけ保存されています。別のPCやブラウザに移るときや、万一に備えておきたいときは、一覧をファイルに書き出して保存し、移った先で読み込んで復元します。</p>
 
-  <section class="help-sec">
-    <h2 class="h">どこで操作するか</h2>
-    <img src="img/help-backup.png" alt="依頼一覧画面の下にある「別のPCやブラウザに一覧を引き継ぐ」を開いたところ。「一覧を書き出す」と「書き出したファイルを読み込む」のボタンがある" width="1280" height="600" loading="lazy">
-    <ul>
-      <li>上のタブで「依頼一覧」を開きます。</li>
-      <li>一覧の下にある「別のPCやブラウザに一覧を引き継ぐ」を押すと開きます（ふだんは閉じています）。</li>
-      <li>中に「一覧を書き出す」（保存）と「書き出したファイルを読み込む」（復元）の2つのボタンがあります。</li>
-    </ul>
-  </section>
+  <div class="card backup-actions">
+    <div class="row center">
+      <button type="button" id="export" class="btn primary">一覧を書き出す</button>
+      <label class="btn" for="import">ファイルを読み込む</label>
+      <input type="file" id="import" accept="application/json" class="visually-hidden">
+    </div>
+    <p id="backup-state" class="note" aria-live="polite"></p>
+  </div>
 
   <section class="help-sec">
     <h2 class="h">保存する（書き出す）</h2>
     <ol>
-      <li>今まで使っていたブラウザで「依頼一覧」を開きます。</li>
-      <li>「別のPCやブラウザに一覧を引き継ぐ」を開き、「一覧を書き出す」を押します。</li>
+      <li>今まで使っていたブラウザでこのページを開き、「一覧を書き出す」を押します。</li>
       <li>ファイルがダウンロードフォルダに保存されます。</li>
     </ol>
   </section>
@@ -46,8 +44,8 @@
     <h2 class="h">復元する（読み込む）</h2>
     <ol>
       <li>書き出したファイルを、使いたいPCに移します（USBメモリなど）。</li>
-      <li>新しいブラウザで同じツールのアドレスを開き、「依頼一覧」を開きます。</li>
-      <li>「別のPCやブラウザに一覧を引き継ぐ」を開き、「書き出したファイルを読み込む」を押して、そのファイルを選びます。「○件を読み込みました」と出れば完了です。いまの一覧に追加されるので、すでにある依頼が消えることはありません。</li>
+      <li>新しいブラウザで同じツールのアドレスを開き、このページ（上のタブの「保存と復元」）を開きます。</li>
+      <li>「ファイルを読み込む」を押して、書き出したファイルを選びます。「○件を読み込みました」と出れば完了です。いまの一覧に追加されるので、すでにある依頼が消えることはありません。</li>
       <li>一覧が戻ったのを確かめたら、ファイルは消してください。</li>
     </ol>
   </section>
@@ -63,5 +61,6 @@
     </ul>
   </section>
 </main>
+<script type="module" src="js/backup.js"></script>
 </body>
 </html>

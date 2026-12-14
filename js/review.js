@@ -34,14 +34,15 @@ function render() {
   const p = ctx.payload;
   $('main').hidden = false;
   document.title = `${p.title}｜確認する`;
-  const info = [`確認依頼：${p.title}`];
-  if (p.deadline) info.push(`期限 ${p.deadline}`);
-  info.push(`リンクの期限 ${fmtDate(ctx.expiresAt)}`);
-  $('req-info').textContent = info.join(' ・ ');
+  $('req-head').hidden = false;
+  $('req-title').textContent = `確認のお願い：${p.title}`;
+  $('req-meta').replaceChildren(
+    p.deadline ? el('span', {}, 'いつまでに ', el('b', {}, p.deadline)) : '',
+    el('span', {}, `このリンクは ${fmtDate(ctx.expiresAt)} まで開けます`));
   if (p.points) { $('points').hidden = false; $('points').replaceChildren(el('b', {}, '見てほしいポイント'), '\n', p.points); }
   if (p.notes && p.notes.length) {
     $('notes').hidden = false;
-    $('notes-body').replaceChildren(...p.notes.map((n) => el('div', {}, `${n.text}：${n.reason || 'このままにしています'}`)));
+    $('notes-body').replaceChildren(...p.notes.map((n) => el('div', {}, `「${n.text}」はわざとこのままにしています${n.reason ? `（${n.reason}）` : ''}`)));
   }
   ta.value = p.body;
   try { $('name').value = localStorage.getItem('kosei-name') || ''; } catch { /* なし */ }
@@ -111,7 +112,8 @@ $('send').addEventListener('click', async () => {
     await sendReply(ctx.id, ctx.key, reply);
     $('sent').hidden = false;
     $('sent').textContent = `送信しました（${verdict === 'ok' ? 'OK' : '差し戻し'}${edited ? '・修正あり' : ''}）。依頼した人の一覧に届きます。直して送り直すこともできます。`;
-    btn.textContent = 'もう一度送る';
+    btn.textContent = '直して送り直す';
+    btn.classList.remove('primary', 'large');
   } catch (e) {
     btn.textContent = '送信する';
     alert(`送れませんでした：${e.message}`);

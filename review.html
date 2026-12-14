@@ -12,7 +12,6 @@
 <body>
 <header class="topbar">
   <div class="brand"><span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>校正チェック</div>
-  <div id="req-info" class="sub"></div>
   <div class="pill">内容はこのブラウザの中だけで表示しています</div>
 </header>
 <main class="page">
@@ -27,10 +26,14 @@
     <p id="pw-error" class="note" hidden>パスワードがちがいます</p>
   </form>
 
+  <header id="req-head" class="req-head" hidden>
+    <h1 id="req-title" class="page-title"></h1>
+    <div id="req-meta" class="req-meta"></div>
+  </header>
   <div class="cols" id="main" hidden>
     <section class="col-main" aria-label="本文">
       <div>
-        <h1 class="h">本文</h1>
+        <h2 class="h">本文</h2>
         <p class="sub">直接書き換えると「修正」として依頼者に届きます</p>
       </div>
       <div id="points" class="soft" hidden></div>
@@ -51,7 +54,7 @@
 
     <section class="col-side" aria-label="判定">
       <div id="notes" class="card" hidden>
-        <div class="h">作業者からのメモ</div>
+        <div class="h">依頼した人からのメモ</div>
         <div id="notes-body"></div>
       </div>
       <div class="field">
@@ -69,9 +72,9 @@
           <button type="button" id="v-back" aria-pressed="false">差し戻し</button>
         </div>
       </div>
-      <button type="button" id="send" class="btn primary" disabled>送信する</button>
-      <p id="send-note" class="note">名前と判定を入れると送信できます</p>
       <div id="sent" class="alert" hidden></div>
+      <button type="button" id="send" class="btn primary large" disabled>送信する</button>
+      <p id="send-note" class="note">名前と判定を入れると送信できます</p>
     </section>
   </div>
 </main>

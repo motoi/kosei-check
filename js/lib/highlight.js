@@ -48,11 +48,22 @@ export async function copyText(text, button, done = 'コピーしました') {
   setTimeout(() => { button.textContent = label; }, 1500);
 }
 
-// 件名は手で入れず、本文から自動で作る（「件名：」の行があればそれ、なければ最初の行）。長いと一覧が読みにくいので20字まで
+// 宛名・あいさつ・名乗りの行は件名に向かないので飛ばす
+const NOT_TITLE = [
+  /(様|さま|さん|殿|御中|各位|先生)[、。,.]?$/,
+  /^(いつも|大変|たいへん)?(お世話|おせわ)に?なっております/,
+  /^お疲れ(様|さま)です/,
+  /^(こんにちは|こんばんは|おはようございます)/,
+  /^\S{1,12}(です|と申します)[。.]?$/,
+];
+const isGreeting = (l) => NOT_TITLE.some((re) => re.test(l));
+
+// 件名は手で入れず、本文から自動で作る（「件名：」の行があればそれ、なければ宛名・あいさつを飛ばした最初の行）。長いと一覧が読みにくいので20字まで
 export function titleOf(body, max = 20) {
   const lines = body.split('\n').map((l) => l.trim()).filter(Boolean);
   const subject = lines.find((l) => /^件名[：:]/.test(l));
-  const t = (subject ? subject.replace(/^件名[：:]\s*/, '') : lines[0] || '（件名なし）');
+  const t = subject ? subject.replace(/^件名[：:]\s*/, '')
+    : lines.find((l) => !isGreeting(l)) || lines[0] || '（件名なし）';
   const chars = [...t];
   return chars.length > max ? `${chars.slice(0, max).join('')}…` : t;
 }
