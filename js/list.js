@@ -69,6 +69,29 @@ function renderDiff(before, after) {
   return box;
 }
 
+// 修正版は「変わったところ」と「全文」を切り替えて見せる。全文はそのまま選んで自分でコピーできる
+function renderRevised(before, after) {
+  const wrap = el('div', { class: 'revised' });
+  const diffBox = renderDiff(before, after);
+  const fullBox = el('div', { class: 'diff full', tabindex: '0', 'aria-label': '修正版の全文' }, after);
+  const tabs = el('div', { class: 'seg', role: 'group', 'aria-label': '修正版の見せ方' });
+  const show = (full) => {
+    tabs.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === (full ? 1 : 0))));
+    wrap.replaceChildren(tabs, full ? fullBox : diffBox);
+  };
+  tabs.append(
+    el('button', { type: 'button', onclick: () => show(false) }, '変わったところ'),
+    el('button', { type: 'button', onclick: () => show(true) }, '修正版の全文'));
+  // 省略した「…」を押しても全文に切り替える
+  diffBox.querySelectorAll('.skip').forEach((s) => {
+    s.setAttribute('role', 'button');
+    s.setAttribute('title', '全文を表示');
+    s.addEventListener('click', () => show(true));
+  });
+  show(false);
+  return wrap;
+}
+
 function renderDetail() {
   const rec = items.find((r) => r.id === selected);
   if (!rec) { $('detail').replaceChildren(el('p', { class: 'empty' }, '左の一覧から依頼を選んでください')); return; }
@@ -88,7 +111,7 @@ function renderDetail() {
         el('time', {}, fmtDate(r.receivedAt || r.sentAt))));
     if (r.comment) block.append(el('div', {}, r.comment));
     if (r.body) {
-      block.append(renderDiff(rec.body, r.body));
+      block.append(renderRevised(rec.body, r.body));
       block.append(el('div', { class: 'row' },
         el('button', { type: 'button', class: 'btn small', onclick: (e) => copyText(r.body, e.target) }, '修正版の本文をコピー'),
         el('button', { type: 'button', class: 'btn small ghost', onclick: () => recheck(r.body) }, '修正版をもう一度チェック')));
