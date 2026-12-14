@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src *; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>使い方｜校正チェック</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/flow.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>校正チェック</div>
+  <nav class="tabs" aria-label="画面">
+    <a href="./" class="tab-link">セルフチェック</a>
+    <a href="list.html" class="tab-link">依頼一覧</a>
+    <a href="help.html" aria-current="page">使い方</a>
+  </nav>
+</header>
+<main class="page help">
+  <h1 class="page-title">使い方</h1>
+  <p class="lead">メールやTeamsで送る文面を、送る前に自分でチェックし、ほかの人に確認してもらうためのツールです。本文はこのブラウザの中で扱い、サーバーには置きません。</p>
+
+  <nav class="card toc" aria-label="この画面の目次">
+    <div class="h">流れ</div>
+    <ol>
+      <li><a href="#selfcheck">セルフチェック</a>：本文を貼って、自分で直す</li>
+      <li><a href="#request">確認を依頼する</a>：確認用リンクを作って送る</li>
+      <li><a href="#review">確認する（確認する人）</a>：リンクを開いて、OKか差し戻しを返す</li>
+      <li><a href="#list">依頼一覧</a>：返信を見て、完了にする</li>
+    </ol>
+  </nav>
+
+  <section id="selfcheck" class="help-sec">
+    <h2 class="h">1. セルフチェック</h2>
+    <img src="img/help-selfcheck.png" alt="セルフチェック画面。左に本文、右にチェック結果が並ぶ" width="1280" height="860" loading="lazy">
+    <ul>
+      <li>左の枠にメールやTeamsの本文を貼ると、自動でチェックします。枠の中で直接書き換えられます。</li>
+      <li><b>黄色</b>は直したほうがよい所です（日付と曜日のずれ、ら抜き言葉など）。右の一覧で「直す」か「このままでよい」を選びます。</li>
+      <li><b>黒い枠</b>は人名・組織・場所です。正しいかは自動では判断しないので、目で確かめて右のチェックを入れます。</li>
+      <li>URLは「URLを確かめる」を押すと、開けるかどうかを調べます（送るのはURLだけです）。まだ公開前などで開けないときは、理由を書いて「このままでよい」にします。</li>
+      <li>右上の目のアイコンで、ハイライトと枠を消して読めます。「文字」の小・中・大で大きさを変えられます。</li>
+      <li>全部片付くと「確認を依頼する」が押せます。依頼しないときは「本文をコピー」で持ち出せます。</li>
+    </ul>
+  </section>
+
+  <section id="request" class="help-sec">
+    <h2 class="h">2. 確認を依頼する</h2>
+    <img src="img/help-request.png" alt="確認を依頼する画面。期限や見てほしいポイントを入れ、貼り付けるメッセージをコピーする" width="1280" height="860" loading="lazy">
+    <ul>
+      <li>期限と「見てほしいポイント」を入れて、「確認用リンクを作る」を押します。</li>
+      <li>できた「貼り付けるメッセージ」をコピーして、Teamsやメールで確認してほしい人に送ります。何人に送っても同じリンクで大丈夫です。</li>
+      <li>個人情報が多いときは「パスワードを付ける」をオンにします。パスワードは自動で作られるので、メッセージとは別の方法（口頭や別のチャット）で伝えてください。</li>
+      <li>リンクの有効期限（7日・14日・30日）が過ぎると、リンクは開けなくなります。</li>
+    </ul>
+  </section>
+
+  <section id="review" class="help-sec">
+    <h2 class="h">3. 確認する（確認する人の画面）</h2>
+    <img src="img/help-review.png" alt="確認する画面。本文を直したり、名前とコメントを書いてOKか差し戻しを選ぶ" width="1280" height="860" loading="lazy">
+    <ul>
+      <li>届いたリンクを開くと、この画面になります。登録やログインはいりません。</li>
+      <li>本文を直接書き換えると、その部分が「修正」として依頼した人に届きます。「元の本文に戻す」で取り消せます。</li>
+      <li>名前を書き、必要ならコメントを書いて、「OK」か「差し戻し」を選んで「送信する」を押します。本文を直していると、OKに「直した○か所を含む」と出ます。</li>
+      <li>送り直すと、新しい内容で上書きされます。</li>
+    </ul>
+  </section>
+
+  <section id="list" class="help-sec">
+    <h2 class="h">4. 依頼一覧</h2>
+    <img src="img/help-list.png" alt="依頼一覧画面。左に依頼の一覧、右に選んだ依頼の返信と修正の差分" width="1280" height="860" loading="lazy">
+    <ul>
+      <li>確認した人の返信が自動で届きます。状態は「確認待ち」「差し戻しあり」「OK」「OK（修正あり）」「完了」です。</li>
+      <li>依頼を選ぶと、誰がどう判定したか、コメント、本文の修正（取り消し線が元、下線が直した文字）が見られます。「修正版の本文をコピー」でそのまま使えます。</li>
+      <li>最後に「完了」にするのは依頼した本人です。OKでも差し戻しでも、自分で判断して完了にできます。</li>
+      <li>「削除」すると、確認用リンクも開けなくなります。</li>
+    </ul>
+  </section>
+
+  <section class="help-sec">
+    <h2 class="h">知っておくこと</h2>
+    <ul>
+      <li><b>依頼一覧はこのブラウザにだけ保存されます。</b>別のPCやブラウザでは見えません。ブラウザの「閲覧データを削除」をすると消えます。PCを変えるときは、依頼一覧の下にある「一覧を書き出す」で移してください（書き出したファイルには鍵が入るので、移したら消してください）。</li>
+      <li>本文と返信は暗号化されます。サーバーに置くのは鍵の半分と暗号化された返信だけで、サーバー側では中身を読めません。</li>
+      <li>チェックは手がかりです。最後は人の目で確かめてください。</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
