@@ -200,8 +200,8 @@ button:disabled { cursor: not-allowed; }
 
 /* ---------- 本文の印（セルフチェック・校正者画面で共通） ---------- */
 .m-fix { background: var(--mark); box-shadow: inset 0 -2px var(--ink); border-radius: 2px; }
-.m-noun { outline: 2px solid var(--ink); outline-offset: 1px; border-radius: 3px; }
-.m-fix.m-noun { outline-offset: 2px; }
+.m-noun { box-shadow: 0 0 0 1px var(--paper), 0 0 0 3px var(--ink); border-radius: 3px; box-decoration-break: slice; -webkit-box-decoration-break: slice; }
+.m-fix.m-noun { box-shadow: inset 0 -2px var(--ink), 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); }
 .has-tag, .has-num { position: relative; }
 .has-tag::after, .has-num::before {
   position: absolute; top: -1.2em; font-size: 11px; line-height: 1.25; white-space: nowrap;

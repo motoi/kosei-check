@@ -3,6 +3,7 @@ import { createRequest, deleteRequest } from './lib/flow.js';
 import { makePassword } from './lib/crypto.js';
 import { store } from './lib/store.js';
 import { copyText, titleOf } from './lib/highlight.js';
+import { deadlineOptions } from './lib/deadline.js';
 
 const $ = (id) => document.getElementById(id);
 let draft = null;
@@ -16,6 +17,10 @@ if (!draft || !draft.body) {
   $('form-area').hidden = false;
   $('preview').textContent = draft.body;
 }
+
+// いつまでに：既定は今日。直近2週間から選ぶ
+for (const o of deadlineOptions()) $('deadline').append(new Option(o.text, o.value));
+$('deadline').append(new Option('指定しない', ''));
 
 let password = '';
 let made = null;

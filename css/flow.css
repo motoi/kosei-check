@@ -84,7 +84,7 @@
 .badge.expired, .badge.done { color: #555; background: #f4f4f4; }
 .row.center { align-items: center; }
 .ml-auto { margin-left: auto; }
-.btn.block { display: block; text-align: center; text-decoration: none; color: inherit; }
+.btn.block { display: flex; width: 100%; text-align: center; }
 .card.narrow { max-width: 420px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 details.card summary { cursor: pointer; font-weight: 700; }
