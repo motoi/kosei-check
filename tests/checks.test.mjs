@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkDates } from '../js/checks/dates.js';
+import { checkDates, findDateMentions } from '../js/checks/dates.js';
 import { checkJapanese } from '../js/checks/japanese.js';
 import { findNouns } from '../js/checks/nouns.js';
 import { findUrls } from '../js/checks/urls.js';
@@ -44,6 +44,32 @@ test('ない日付と過去の日付と和暦', () => {
   assert.match(checkDates('2025年1月15日（水）', TODAY)[0].message, /過去/);
   assert.match(checkDates('2027年（令和8年）', TODAY)[0].message, /令和9年/);
   assert.equal(checkDates('2027年（令和9年）', TODAY).length, 0);
+});
+
+test('月のない日付やかっこのない曜日も読む', () => {
+  const text = 'サンフレさんは15火の13時まで。土曜日におくってる。金曜日のMTG。16(水)中に連絡';
+  assert.equal(checkDates(text, TODAY).length, 0);
+  const got = findDateMentions(text, TODAY).map((d) => d.text + d.note);
+  assert.deepEqual(got, [
+    '15火12月15日（火）として読みました',
+    '土曜日日付がありません（次の土曜日は12月19日）',
+    '金曜日日付がありません（次の金曜日は12月18日）',
+    '16(水)12月16日（水）として読みました',
+  ]);
+});
+
+test('雑な書き方でも曜日のずれは直し方を出す', () => {
+  const r = checkDates('15木までに', TODAY);
+  assert.match(r[0].message, /火曜日.*12月として確認/);
+  assert.equal(r[0].fix.replacement, '火');
+  assert.match(checkDates('1月15日 木曜', TODAY)[0].message, /金曜日/);
+  assert.match(checkDates('3日(水)', TODAY)[0].message, /2027年1月/);
+});
+
+test('日付でないものは拾わない', () => {
+  for (const t of ['12月に会議', '3日に', '15日金沢', '毎週火曜日', '第3土曜', '2024年度']) {
+    assert.equal(checkDates(t, TODAY).length + findDateMentions(t, TODAY).length, 0, t);
+  }
 });
 
 test('ら抜きを見つけ、仮定形は見逃す', () => {

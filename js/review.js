@@ -1,5 +1,5 @@
 import { openRequest, sendReply } from './lib/flow.js';
-import { checkDates } from './checks/dates.js';
+import { checkDates, findDateMentions } from './checks/dates.js';
 import { checkJapanese } from './checks/japanese.js';
 import { findNouns } from './checks/nouns.js';
 import { paint, el, fmtDate } from './lib/highlight.js';
@@ -52,7 +52,7 @@ function refresh() {
   const text = ta.value;
   const marks = [];
   [...checkDates(text), ...checkJapanese(text)].forEach((it, i) => marks.push({ start: it.start, end: it.end, cls: 'm-fix', num: String(i + 1) }));
-  for (const n of findNouns(text)) marks.push({ start: n.start, end: n.end, cls: 'm-noun', tag: n.nounType });
+  for (const n of [...findNouns(text), ...findDateMentions(text)]) marks.push({ start: n.start, end: n.end, cls: 'm-noun', tag: n.nounType });
   paint($('backdrop'), text, marks);
   $('backdrop').scrollTop = ta.scrollTop;
   const changes = countChanges(ctx.payload.body, text);
