@@ -1,0 +1,11 @@
+name = "kosei-check-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://motoi.github.io"
+
+# `npx wrangler kv namespace create KOSEI` で出た id を入れる
+[[kv_namespaces]]
+binding = "KOSEI"
+id = "REPLACE_WITH_KV_ID"

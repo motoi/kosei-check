@@ -2,9 +2,10 @@ import { checkDates } from './checks/dates.js';
 import { checkJapanese } from './checks/japanese.js';
 import { findNouns } from './checks/nouns.js';
 import { findUrls, probeUrl, urlWarnings } from './checks/urls.js';
+import { api } from './lib/api.js';
 
 // URLのステータスまで確かめる中継サーバーのアドレス（未設定なら簡易確認）
-const CHECKER_URL = '';
+const CHECKER_URL = api.checkerUrl();
 
 const $ = (id) => document.getElementById(id);
 const ta = $('text');
@@ -216,7 +217,7 @@ function renderSummary() {
   $('bar').style.width = total ? `${Math.round(((total - left) / total) * 100)}%` : '0%';
   const ready = hasText && left === 0;
   $('request').disabled = !ready;
-  $('request-note').textContent = !hasText ? '' : ready ? '確認依頼の画面は次のステップで作ります' : `残り ${left} 件を片付けると依頼できます`;
+  $('request-note').textContent = !hasText ? '' : ready ? '' : `残り ${left} 件を片付けると依頼できます`;
 }
 
 function refresh() {
@@ -295,5 +296,21 @@ $('copy').addEventListener('click', async () => {
   }
   setTimeout(() => { $('copy').textContent = '本文をコピー'; }, 1500);
 });
+
+// 確認を依頼する：本文と「このままでよい」の理由だけを、このタブの中で次の画面へ渡す
+$('request').addEventListener('click', () => {
+  const notes = [...state.view.issues, ...state.view.urls]
+    .filter((it) => state.kept.has(it.sig))
+    .map((it) => ({ text: it.text, reason: state.kept.get(it.sig) || '' }));
+  sessionStorage.setItem('kosei-draft', JSON.stringify({ body: ta.value, notes }));
+  location.href = 'request.html';
+});
+
+// 依頼一覧の「もう一度チェック」から戻ってきたとき
+const recheckBody = sessionStorage.getItem('kosei-recheck');
+if (recheckBody) {
+  sessionStorage.removeItem('kosei-recheck');
+  ta.value = recheckBody;
+}
 
 refresh();

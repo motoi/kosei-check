@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src *; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>依頼一覧｜校正チェック</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/flow.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">校正チェック</div>
+  <nav class="tabs" aria-label="画面">
+    <a href="./" class="tab-link">セルフチェック</a>
+    <a href="list.html" aria-current="page">依頼一覧</a>
+  </nav>
+  <div class="pill">一覧はこのブラウザだけに保存されます</div>
+</header>
+<main class="page">
+  <div id="no-server" class="alert" hidden>サーバーがまだ設定されていないため、返信を受け取れません。</div>
+  <div class="cols">
+    <section class="col-main" aria-label="依頼一覧">
+      <div class="row center">
+        <p id="updated" class="note" aria-live="polite">校正者の返信は自動でここに届きます</p>
+        <button type="button" id="reload" class="btn small ghost ml-auto">今すぐ更新</button>
+      </div>
+      <div id="filters" class="filters" role="group" aria-label="しぼりこみ"></div>
+      <div class="table" role="table" aria-label="依頼">
+        <div class="trow head" role="row"><div>件名</div><div>返信した人</div><div>期限</div><div>状態</div></div>
+        <div id="rows"></div>
+      </div>
+      <p id="empty" class="empty" hidden>まだ依頼はありません。<a href="./">セルフチェック</a>から依頼を出すと、ここに並びます。</p>
+      <details class="card">
+        <summary>別のPCやブラウザに一覧を引き継ぐ</summary>
+        <p class="note">書き出したファイルには、依頼を開くための鍵と本文が入っています。人に渡したり共有フォルダに置いたりせず、移したら消してください。</p>
+        <div class="row">
+          <button type="button" id="export" class="btn small">一覧を書き出す</button>
+          <label class="btn small ghost" for="import">書き出したファイルを読み込む</label>
+          <input type="file" id="import" accept="application/json" class="visually-hidden">
+        </div>
+      </details>
+    </section>
+    <section class="col-side" aria-label="選んだ依頼">
+      <div id="detail" class="detail"><p class="empty">左の一覧から依頼を選んでください</p></div>
+    </section>
+  </div>
+</main>
+<script type="module" src="js/list.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src *; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>確認を依頼する｜校正チェック</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/flow.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">校正チェック</div>
+  <nav class="tabs" aria-label="画面">
+    <a href="./" aria-current="page">セルフチェック</a>
+    <a href="list.html" class="tab-link">依頼一覧</a>
+  </nav>
+  <div class="pill">本文はこのブラウザで暗号化してから送ります</div>
+</header>
+<main class="page">
+  <div class="page-head">
+    <a class="back-link" href="./">← チェックに戻る</a>
+    <h1 class="page-title">確認を依頼する</h1>
+  </div>
+  <div id="no-draft" class="alert" hidden>依頼する本文がありません。<a href="./">セルフチェック</a>で本文をチェックしてから、「確認を依頼する」を押してください。</div>
+  <div id="no-server" class="alert" hidden>サーバーがまだ設定されていないため、確認用リンクを作れません。設定が済むまでお待ちください。</div>
+  <div class="cols" id="form-area" hidden>
+    <section class="col-main" aria-label="送る内容">
+      <h2 class="h">送る内容</h2>
+      <div id="preview" class="preview"></div>
+      <p class="note">本文はこのブラウザ内で暗号化されて確認用リンクに入ります。サーバーには本文を置きません。</p>
+    </section>
+    <section class="col-side" aria-label="依頼の設定">
+      <div class="row">
+        <div class="field">
+          <label for="deadline">いつまでに</label>
+          <input id="deadline" type="text" placeholder="例：12月16日（水）17:00">
+        </div>
+        <div class="field">
+          <label for="ttl">リンクの有効期限</label>
+          <select id="ttl"><option value="7">7日</option><option value="14">14日</option><option value="30">30日</option></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="points">気になっているポイント・見てほしいポイント</label>
+        <textarea id="points" placeholder="・日程（曜日）が合っているか&#10;・宛名の漢字が正しいか"></textarea>
+      </div>
+      <button type="button" id="make" class="btn primary">確認用リンクを作る</button>
+
+      <div id="result" hidden>
+        <div class="row center">
+          <h2 class="h">貼り付けるメッセージ</h2>
+          <span class="note">Teams・メールなど、送り方は自由です</span>
+          <button type="button" id="copy-msg" class="btn small ml-auto">コピー</button>
+        </div>
+        <div id="msg" class="msg-box"></div>
+      </div>
+
+      <div class="card">
+        <label class="check"><input type="checkbox" id="use-pw"> パスワードを付ける</label>
+        <div id="pw-off" class="note">オフ：リンクを知っている人なら開けます</div>
+        <div id="pw-on" hidden>
+          <div class="row center">
+            <span id="pw" class="pw"></span>
+            <button type="button" id="copy-pw" class="btn small">コピー</button>
+            <button type="button" id="new-pw" class="btn small ghost">作り直す</button>
+          </div>
+          <p class="note">自動で作りました。メッセージとは別に（口頭や別のチャットで）伝えてください</p>
+        </div>
+      </div>
+
+      <a href="list.html" class="btn block">依頼一覧へ</a>
+    </section>
+  </div>
+</main>
+<script type="module" src="js/request.js"></script>
+</body>
+</html>
