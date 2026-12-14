@@ -68,3 +68,4 @@ details.card summary { cursor: pointer; font-weight: 700; }
 .help-sec { display: flex; flex-direction: column; gap: 10px; padding-top: 8px; }
 .help-sec img { width: 100%; height: auto; border: 1px solid #ccc; border-radius: 8px; }
 .help-sec ul, .toc ol { margin: 0; padding-left: 1.4em; font-size: 16px; line-height: 1.9; }
+#req-info { flex: 1 1 240px; min-width: 0; }
