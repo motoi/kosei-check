@@ -1,7 +1,7 @@
 import { api } from './lib/api.js';
 import { fetchReplies, deleteRequest } from './lib/flow.js';
 import { store } from './lib/store.js';
-import { el, copyText, fmtDate } from './lib/highlight.js';
+import { el, copyText, fmtDate, titleOf } from './lib/highlight.js';
 import { diffChars } from './lib/diff.js';
 
 const $ = (id) => document.getElementById(id);
@@ -38,6 +38,9 @@ function renderFilters() {
   }, `${label} ${count(k)}`)));
 }
 
+// 前に保存した依頼も同じ長さで見せるため、件名は本文からその場で作る
+const shortTitle = (rec) => (rec.body ? titleOf(rec.body) : rec.title);
+
 function renderRows() {
   const list = items.filter((r) => filter === 'all' || statusOf(r).key === filter)
     .sort((a, b) => b.createdAt - a.createdAt);
@@ -49,7 +52,8 @@ function renderRows() {
       type: 'button', class: 'trow item', role: 'row', 'aria-current': String(selected === rec.id),
       onclick: () => { location.hash = `r=${rec.id}`; },
     },
-    el('div', { role: 'cell' }, el('b', {}, rec.title)),
+    el('div', { role: 'cell' }, el('b', {}, shortTitle(rec))),
+    el('div', { role: 'cell', class: 'date' }, fmtDate(rec.createdAt)),
     el('div', { role: 'cell' }, names.length ? `${names.join('・')}（${names.length}人）` : 'まだなし'),
     el('div', { role: 'cell' }, rec.deadline || '—'),
     el('div', { role: 'cell' }, el('span', { class: `badge ${st.cls}` }, st.label)));
@@ -133,7 +137,7 @@ function renderDetail() {
   const nodes = [
     el('button', { type: 'button', class: 'btn small ghost back', onclick: closeDetail }, '← 一覧に戻る'),
     el('header', { class: 'detail-head' },
-      el('h2', { class: 'detail-title' }, rec.title),
+      el('h2', { class: 'detail-title' }, shortTitle(rec)),
       el('div', { class: 'detail-meta' },
         el('span', { class: `badge ${st.cls}` }, st.label),
         el('span', {}, `${fmtDate(rec.createdAt)} に依頼`),
@@ -172,7 +176,7 @@ function recheck(body) {
 }
 
 async function remove(rec) {
-  if (!confirm(`「${rec.title}」を削除しますか？確認用リンクも開けなくなります。`)) return;
+  if (!confirm(`「${shortTitle(rec)}」を削除しますか？確認用リンクも開けなくなります。`)) return;
   try {
     if (!rec.gone) await deleteRequest(rec);
   } catch (e) {

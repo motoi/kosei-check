@@ -34,7 +34,8 @@
 .filters button { font-size: 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid #bbb; background: #fff; }
 .filters button[aria-pressed="true"] { background: #222; color: #fff; border-color: #222; }
 .table { border: 1px solid #ccc; border-radius: 8px; overflow-x: auto; font-size: 16px; }
-.trow { display: grid; grid-template-columns: minmax(180px, 2fr) minmax(120px, 1.2fr) minmax(110px, 1fr) minmax(150px, 1.3fr); align-items: center; padding: 12px 16px; border-top: 1px solid #ddd; gap: 8px; min-width: 620px; }
+.trow { display: grid; grid-template-columns: minmax(200px, 2.2fr) minmax(130px, 1fr) minmax(120px, 1.1fr) minmax(110px, 1fr) minmax(140px, 1.1fr); align-items: center; padding: 12px 16px; border-top: 1px solid #ddd; gap: 8px; min-width: 620px; }
+.trow .date { color: var(--ink-2); font-size: var(--t-sm); white-space: nowrap; }
 .trow.head { background: #f4f4f4; font-size: 14px; color: #555; border-top: 0; }
 .trow.item { cursor: pointer; background: #fff; border-left: 0; border-right: 0; border-bottom: 0; font: inherit; text-align: left; width: 100%; }
 .trow.item[aria-current="true"] { background: #fffbe0; }
