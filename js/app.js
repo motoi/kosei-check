@@ -1,4 +1,4 @@
-import { checkDates } from './checks/dates.js';
+import { checkDates, findDateMentions } from './checks/dates.js';
 import { checkJapanese } from './checks/japanese.js';
 import { findNouns } from './checks/nouns.js';
 import { findUrls, probeUrl, urlWarnings } from './checks/urls.js';
@@ -35,7 +35,7 @@ function sign(list) {
 function analyze() {
   const text = ta.value;
   const issues = sign([...checkDates(text), ...checkJapanese(text)].sort((a, b) => a.start - b.start));
-  const nouns = sign(findNouns(text));
+  const nouns = sign([...findNouns(text), ...findDateMentions(text)].sort((a, b) => a.start - b.start));
   const urls = findUrls(text).map((u) => ({ ...u, kind: 'url', status: state.urlStatus.get(u.text), warn: urlWarnings(u) }));
   sign(urls);
   state.view = { issues, nouns, urls };
@@ -191,7 +191,8 @@ function renderNouns() {
       if (cb.checked) state.nounsOk.add(nn.sig); else state.nounsOk.delete(nn.sig);
       renderSummary();
     });
-    box.append(el('label', { for: id }, cb, nn.text, el('small', {}, nn.nounType)));
+    const label = nn.note ? `${nn.text} → ${nn.note}` : nn.text;
+    box.append(el('label', { for: id }, cb, label, el('small', {}, nn.nounType)));
   }
   $('noun-count').textContent = `${nouns.filter((x) => state.nounsOk.has(x.sig)).length}/${nouns.length}`;
 }
@@ -212,7 +213,7 @@ function renderSummary() {
     const parts = [];
     if (fixLeft) parts.push(`要修正 ${fixLeft}`);
     if (urlLeft) parts.push(`URL ${urlLeft}`);
-    if (nounLeft) parts.push(`固有名詞 ${nounLeft}`);
+    if (nounLeft) parts.push(`目で確認 ${nounLeft}`);
     $('summary').textContent = `${parts.join(' ・ ')} が残っています`;
   }
   $('bar').style.width = total ? `${Math.round(((total - left) / total) * 100)}%` : '0%';
