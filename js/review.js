@@ -39,7 +39,7 @@ function render() {
   $('req-meta').replaceChildren(
     p.deadline ? el('span', {}, 'いつまでに ', el('b', {}, p.deadline)) : '',
     el('span', {}, `このリンクは ${fmtDate(ctx.expiresAt)} まで開けます`));
-  if (p.points) { $('points').hidden = false; $('points').replaceChildren(el('b', {}, '見てほしいポイント'), '\n', p.points); }
+  if (p.points) { $('points').hidden = false; $('points-body').textContent = p.points; }
   if (p.notes && p.notes.length) {
     $('notes').hidden = false;
     $('notes-body').replaceChildren(...p.notes.map((n) => el('div', {}, `「${n.text}」はわざとこのままにしています${n.reason ? `（${n.reason}）` : ''}`)));
@@ -47,7 +47,39 @@ function render() {
   ta.value = p.body;
   try { $('name').value = localStorage.getItem('kosei-name') || ''; } catch { /* なし */ }
   refresh();
+  placePoints();
 }
+
+// 見てほしいポイント：横に並ぶ幅では右の列（本文の横）、縦に積む幅では本文の上に短くたたんで置く。
+// 長いポイントが本文を下に押し出さないようにするため。
+function placePoints() {
+  const box = $('points');
+  if (box.hidden) return;
+  const side = document.querySelector('.col-side');
+  const main = document.querySelector('.col-main');
+  const wide = side.offsetTop === main.offsetTop;
+  if (wide && box.parentElement !== side) side.prepend(box);
+  if (!wide && box.parentElement !== main) main.prepend(box);
+  box.classList.toggle('in-main', !wide);
+  updateMore();
+}
+
+function updateMore() {
+  const box = $('points');
+  const body = $('points-body');
+  const open = box.classList.contains('open');
+  const over = body.scrollHeight > body.clientHeight + 2;
+  $('points-more').hidden = !open && !over;
+}
+
+$('points-more').addEventListener('click', () => {
+  const open = !$('points').classList.contains('open');
+  $('points').classList.toggle('open', open);
+  $('points-more').textContent = open ? 'たたむ' : '全部読む';
+  $('points-more').setAttribute('aria-expanded', String(open));
+  updateMore();
+});
+new ResizeObserver(() => placePoints()).observe($('main'));
 
 function refresh() {
   const text = ta.value;
