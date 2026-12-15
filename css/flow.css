@@ -96,6 +96,15 @@ details.card summary { cursor: pointer; font-weight: 700; }
 .result .btn.primary { min-height: var(--h-lg); font-size: var(--t-lg); }
 .done-note { margin: 0; font-weight: 700; }
 
+/* 校正者画面：見てほしいポイント（長くても本文を押し出さないよう、たたんで出す） */
+.points { gap: var(--s2); }
+.points-body { font-size: var(--t-md); line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; max-height: calc(1.75em * 10); overflow: hidden; }
+.points.in-main { box-shadow: none; padding: 12px 16px; }
+.points.in-main .points-body { max-height: calc(1.75em * 3); }
+.points:not(.open) .points-body:has(+ .link-more:not([hidden])) { -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+.points.open .points-body { max-height: none; }
+.link-more { align-self: flex-start; font: inherit; font-size: var(--t-sm); font-weight: 700; background: none; border: 0; padding: 4px 0; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
 /* 校正者画面：依頼の見出し */
 .req-head { display: flex; flex-direction: column; gap: 4px; }
 .req-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--t-sm); color: var(--ink-2); }

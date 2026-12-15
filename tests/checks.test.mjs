@@ -98,3 +98,9 @@ test('URLの末尾の句読点を外す', () => {
   const u = findUrls('こちら https://example.ac.jp/a. と（https://example.ac.jp/b）');
   assert.deepEqual(u.map((x) => x.text), ['https://example.ac.jp/a', 'https://example.ac.jp/b']);
 });
+
+test('企業様・協力企業様などの一般的な語は人名にしない', () => {
+  const got = findNouns('学生との雇用契約は、企業様と学生個人との間で締結いただきます。協力企業様、保護者様、教職員様、緒方様、山田 太郎様')
+    .filter((n) => n.nounType === '人名').map((n) => n.text);
+  assert.deepEqual(got, ['緒方', '山田 太郎']);
+});

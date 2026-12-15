@@ -36,7 +36,6 @@
         <h2 class="h">本文</h2>
         <p class="sub">直接書き換えると「修正」として依頼者に届きます</p>
       </div>
-      <div id="points" class="soft" hidden></div>
       <div class="editor" id="editor">
         <div class="backdrop" id="backdrop" aria-hidden="true"></div>
         <textarea id="text" spellcheck="false" aria-label="本文"></textarea>
@@ -53,6 +52,11 @@
     </section>
 
     <section class="col-side" aria-label="判定">
+      <div id="points" class="card points" hidden>
+        <div class="h">見てほしいポイント</div>
+        <div id="points-body" class="points-body"></div>
+        <button type="button" id="points-more" class="link-more" aria-expanded="false" hidden>全部読む</button>
+      </div>
       <div id="notes" class="card" hidden>
         <div class="h">依頼した人からのメモ</div>
         <div id="notes-body"></div>
