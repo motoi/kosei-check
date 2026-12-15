@@ -48,11 +48,13 @@ export async function copyText(text, button, done = 'コピーしました') {
   setTimeout(() => { button.textContent = label; }, 1500);
 }
 
-export function titleOf(body) {
+// 件名は手で入れず、本文から自動で作る（「件名：」の行があればそれ、なければ最初の行）。長いと一覧が読みにくいので20字まで
+export function titleOf(body, max = 20) {
   const lines = body.split('\n').map((l) => l.trim()).filter(Boolean);
   const subject = lines.find((l) => /^件名[：:]/.test(l));
   const t = (subject ? subject.replace(/^件名[：:]\s*/, '') : lines[0] || '（件名なし）');
-  return t.length > 40 ? `${t.slice(0, 40)}…` : t;
+  const chars = [...t];
+  return chars.length > max ? `${chars.slice(0, max).join('')}…` : t;
 }
 
 export function fmtDate(ms) {

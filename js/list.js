@@ -1,7 +1,7 @@
 import { api } from './lib/api.js';
 import { fetchReplies, deleteRequest } from './lib/flow.js';
 import { store } from './lib/store.js';
-import { el, copyText, fmtDate } from './lib/highlight.js';
+import { el, copyText, fmtDate, titleOf } from './lib/highlight.js';
 import { diffChars } from './lib/diff.js';
 
 const $ = (id) => document.getElementById(id);
@@ -38,6 +38,9 @@ function renderFilters() {
   }, `${label} ${count(k)}`)));
 }
 
+// 前に保存した依頼も同じ長さで見せるため、件名は本文からその場で作る
+const shortTitle = (rec) => (rec.body ? titleOf(rec.body) : rec.title);
+
 function renderRows() {
   const list = items.filter((r) => filter === 'all' || statusOf(r).key === filter)
     .sort((a, b) => b.createdAt - a.createdAt);
@@ -49,25 +52,78 @@ function renderRows() {
       type: 'button', class: 'trow item', role: 'row', 'aria-current': String(selected === rec.id),
       onclick: () => { location.hash = `r=${rec.id}`; },
     },
-    el('div', { role: 'cell' }, el('b', {}, rec.title)),
+    el('div', { role: 'cell' }, el('b', {}, shortTitle(rec))),
+    el('div', { role: 'cell', class: 'date' }, fmtDate(rec.createdAt)),
     el('div', { role: 'cell' }, names.length ? `${names.join('・')}（${names.length}人）` : 'まだなし'),
     el('div', { role: 'cell' }, rec.deadline || '—'),
     el('div', { role: 'cell' }, el('span', { class: `badge ${st.cls}` }, st.label)));
   }));
 }
 
-// 修正版は「変わったところ」と「修正版の全文」を左右に並べる。全文はそのまま選んで自分でコピーできる
-function renderRevised(before, after) {
-  const diffBox = el('div', { class: 'diff' });
-  for (const part of diffChars(before, after)) {
-    if (part.type === 'del') diffBox.append(el('del', {}, part.text));
-    else if (part.type === 'ins') diffBox.append(el('ins', {}, part.text));
-    else diffBox.append(part.text);
+// 文字ごとの差分は細切れで読みにくいので、変更のあいだに挟まった1〜2文字の一致は変更にまとめる
+// 例：「なければだめという」→「ないとだめって」を、ひとかたまりの置き換えとして見せる
+function tidyDiff(parts) {
+  const out = [];
+  let del = '';
+  let ins = '';
+  const flush = () => {
+    if (del) out.push({ type: 'del', text: del });
+    if (ins) out.push({ type: 'ins', text: ins });
+    del = ''; ins = '';
+  };
+  parts.forEach((p, i) => {
+    if (p.type === 'del') del += p.text;
+    else if (p.type === 'ins') ins += p.text;
+    else {
+      const between = (del || ins) && i < parts.length - 1 && [...p.text].length <= 2 && !p.text.includes('\n');
+      if (between) { del += p.text; ins += p.text; } else { flush(); out.push(p); }
+    }
+  });
+  flush();
+  return out;
+}
+
+// 修正前と修正後を左右に並べ、変わった文字に印をつける（左：消した文字に取り消し線、右：直した文字に黄色）
+function renderCompare(before, after) {
+  const norm = (t) => t.replace(/\r\n?/g, '\n');
+  const left = el('div', { class: 'cmp-text before' });
+  const right = el('div', { class: 'cmp-text after', tabindex: '0', 'aria-label': '修正後の本文' });
+  let changes = 0;
+  for (const part of tidyDiff(diffChars(norm(before), norm(after)))) {
+    if (part.type === 'del') { left.append(el('del', { title: '消した文字' }, part.text)); changes += 1; }
+    else if (part.type === 'ins') { right.append(el('mark', { class: 'ins', title: '直した文字' }, part.text)); changes += 1; }
+    else { left.append(part.text); right.append(part.text); }
   }
-  const fullBox = el('div', { class: 'diff full', tabindex: '0', 'aria-label': '修正版の全文' }, after);
-  return el('div', { class: 'revised' },
-    el('div', { class: 'pane' }, el('div', { class: 'pane-h' }, '変わったところ（取り消し線が元、下線が直した文字）'), diffBox),
-    el('div', { class: 'pane' }, el('div', { class: 'pane-h' }, '修正版の全文'), fullBox));
+  return { node: el('div', { class: 'cmp' },
+    el('div', { class: 'cmp-col' }, el('div', { class: 'cmp-h' }, '修正前（元の本文）'), left),
+    el('div', { class: 'cmp-col' }, el('div', { class: 'cmp-h' }, '修正後（校正者が直した本文）'), right)), changes };
+}
+
+function renderReply(rec, r) {
+  const ok = r.verdict === 'ok';
+  const label = ok ? (r.body ? 'OK（修正あり）' : 'OK') : '差し戻し';
+  const card = el('section', { class: 'reply-card', 'aria-label': `${r.name}さんの返信` },
+    el('header', { class: 'reply-head' },
+      el('span', { class: 'who' }, `${r.name}さん`),
+      el('span', { class: `badge ${ok ? 'ok' : 'back'}` }, label),
+      el('time', {}, fmtDate(r.receivedAt || r.sentAt))));
+  if (r.comment) {
+    card.append(el('div', { class: 'block' },
+      el('h3', { class: 'block-h' }, 'コメント'),
+      el('blockquote', { class: 'comment' }, r.comment)));
+  }
+  if (r.body) {
+    const { node } = renderCompare(rec.body, r.body);
+    card.append(el('div', { class: 'block' },
+      el('div', { class: 'block-row' },
+        el('h3', { class: 'block-h' }, '本文の修正'),
+        el('span', { class: 'legend' },
+          el('del', {}, '消した文字'), el('mark', { class: 'ins' }, '直した文字'))),
+      node,
+      el('div', { class: 'row' },
+        el('button', { type: 'button', class: 'btn primary', onclick: (e) => copyText(r.body, e.target) }, '修正後の本文をコピー'))));
+  }
+  return card;
 }
 
 function renderDetail() {
@@ -77,40 +133,40 @@ function renderDetail() {
   if (!rec) { $('detail').replaceChildren(); return; }
   const st = statusOf(rec);
   const rs = latestByName(rec.replies || []);
+  const revised = [...rs].reverse().find((r) => r.body);
   const nodes = [
     el('button', { type: 'button', class: 'btn small ghost back', onclick: closeDetail }, '← 一覧に戻る'),
-    el('div', { class: 'card-kind' }, '選んだ依頼'),
-    el('div', { class: 'h' }, rec.title),
-    el('div', { class: 'note' }, `${fmtDate(rec.createdAt)} に依頼 ・ リンクの期限 ${fmtDate(rec.expiresAt)}${rec.hasPassword ? ' ・ パスワードあり' : ''}`),
-    el('div', {}, el('span', { class: `badge ${st.cls}` }, st.label)),
+    el('header', { class: 'detail-head' },
+      el('h2', { class: 'detail-title' }, shortTitle(rec)),
+      el('div', { class: 'detail-meta' },
+        el('span', { class: `badge ${st.cls}` }, st.label),
+        el('span', {}, `${fmtDate(rec.createdAt)} に依頼`),
+        el('span', {}, `リンクの期限 ${fmtDate(rec.expiresAt)}`),
+        rec.hasPassword ? el('span', {}, 'パスワードあり') : null)),
   ];
   if (rec.gone) nodes.push(el('p', { class: 'note' }, 'サーバー上の鍵がなくなったため、このリンクはもう開けません（期限切れか削除済み）。'));
-  for (const r of rs) {
-    const block = el('div', { class: 'reply' },
-      el('div', { class: 'reply-head' }, `${r.name}さん`,
-        el('span', { class: `badge ${r.verdict === 'ok' ? 'ok' : 'back'}` }, r.verdict === 'ok' ? (r.body ? 'OK（修正あり）' : 'OK') : '差し戻し'),
-        el('time', {}, fmtDate(r.receivedAt || r.sentAt))));
-    if (r.comment) block.append(el('div', {}, r.comment));
-    if (r.body) {
-      block.append(renderRevised(rec.body, r.body));
-      block.append(el('div', { class: 'row' },
-        el('button', { type: 'button', class: 'btn small', onclick: (e) => copyText(r.body, e.target) }, '修正版の本文をコピー'),
-        el('button', { type: 'button', class: 'btn small ghost', onclick: () => recheck(r.body) }, '修正版をもう一度チェック')));
-    }
-    nodes.push(block);
-  }
+
+  const replies = el('div', { class: 'replies' }, el('h2', { class: 'section-h' }, `校正者からの返信（${rs.length}件）`));
+  for (const r of rs) replies.append(renderReply(rec, r));
   if (!rs.length && !rec.gone) {
-    nodes.push(el('div', { class: 'reply' }, el('div', { class: 'note' }, 'まだ返信はありません。確認用リンクをもう一度送るときは、下のボタンでコピーできます。'),
-      el('button', { type: 'button', class: 'btn small', onclick: (e) => copyText(rec.link, e.target) }, '確認用リンクをコピー')));
+    replies.append(el('div', { class: 'reply-card' }, el('p', { class: 'note' }, 'まだ返信はありません。確認用リンクをもう一度送るときは、下のボタンでコピーできます。'),
+      el('div', { class: 'row' }, el('button', { type: 'button', class: 'btn', onclick: (e) => copyText(rec.link, e.target) }, '確認用リンクをコピー'))));
   }
-  const actions = el('div', { class: 'row' });
-  actions.append(el('button', { type: 'button', class: 'btn', onclick: () => recheck(rec.body) }, '直して、もう一度チェック →'));
-  actions.append(el('button', {
-    type: 'button', class: 'btn', onclick: async () => { rec.done = !rec.done; await store.put(rec); render(); },
-  }, rec.done ? '完了を取り消す' : '自分の判断で完了にする'));
-  actions.append(el('button', { type: 'button', class: 'btn ghost', onclick: () => remove(rec) }, '削除（リンクも開けなくなる）'));
-  nodes.push(actions);
-  nodes.push(el('p', { class: 'note' }, '最後に「完了」にするのは依頼した本人です。削除すると、サーバーの鍵のかけらと返信も消え、確認用リンクは開けなくなります。'));
+  nodes.push(replies);
+
+  nodes.push(el('section', { class: 'next-step', 'aria-label': 'この依頼をどうするか' },
+    el('h2', { class: 'section-h' }, 'この依頼をどうするか'),
+    el('div', { class: 'row' },
+      el('button', {
+        type: 'button', class: rec.done ? 'btn' : 'btn primary', onclick: async () => { rec.done = !rec.done; await store.put(rec); render(); },
+      }, rec.done ? '完了を取り消す' : '完了にする'),
+      // もう一度チェックは1つだけ。修正後の本文があればそれを、なければ元の本文をセルフチェックに戻す
+      el('button', { type: 'button', class: 'btn', onclick: () => recheck(revised ? revised.body : rec.body) },
+        revised ? '修正後の本文で、もう一度チェック →' : '直して、もう一度チェック →')),
+    el('p', { class: 'note' }, '「完了」にするのは依頼した本人です。'),
+    el('div', { class: 'danger-zone' },
+      el('button', { type: 'button', class: 'link-danger', onclick: () => remove(rec) }, 'この依頼を削除する'),
+      el('span', { class: 'note' }, '削除すると返信も消え、確認用リンクは開けなくなります。'))));
   $('detail').replaceChildren(...nodes);
 }
 
@@ -120,7 +176,7 @@ function recheck(body) {
 }
 
 async function remove(rec) {
-  if (!confirm(`「${rec.title}」を削除しますか？確認用リンクも開けなくなります。`)) return;
+  if (!confirm(`「${shortTitle(rec)}」を削除しますか？確認用リンクも開けなくなります。`)) return;
   try {
     if (!rec.gone) await deleteRequest(rec);
   } catch (e) {
