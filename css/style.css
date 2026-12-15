@@ -156,7 +156,7 @@ button:disabled { cursor: not-allowed; }
 .badge.wait { border-style: dashed; }                                   /* 確認待ち */
 .badge.ok { background: var(--ink); color: #fff; }                      /* OK */
 .badge.back { background: var(--mark); }                                /* 差し戻し */
-.badge.expired { border-color: #a6a6a6; color: var(--ink-3); }         /* 期限切れ・取り消し */
+.badge.expired, .badge.done { border-color: #a6a6a6; color: var(--ink-3); }  /* 期限切れ・完了 */
 .badge.plain::before { display: none; }
 
 /* 入力欄 */
@@ -281,7 +281,10 @@ button:disabled { cursor: not-allowed; }
 .actions .btn.primary { flex: 1.4; font-size: var(--t-lg); }
 
 @media (max-width: 700px) {
-  .topbar { gap: var(--s4); padding: var(--s2) var(--s4); }
+  .topbar { gap: 0 var(--s4); padding: var(--s2) var(--s4) 0; }
+  .tabs { width: 100%; overflow-x: auto; gap: var(--s4); min-height: 44px; }
+  .tabs a { white-space: nowrap; }
+  .topbar .pill { display: none; }
   .layout { padding: var(--s4); }
   .pill { margin-left: 0; }
   .result-col { max-width: none; }

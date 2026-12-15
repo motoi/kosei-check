@@ -33,7 +33,10 @@ const FILTERS = [['all', 'すべて'], ['wait', '確認待ち'], ['back', '差�
 
 function renderFilters() {
   const count = (k) => (k === 'all' ? items.length : items.filter((r) => statusOf(r).key === k).length);
-  $('filters').replaceChildren(...FILTERS.map(([k, label]) => el('button', {
+  // 0件のしぼりこみは出さない（選んでいるものは残す）
+  const shown = FILTERS.filter(([k]) => k === 'all' || k === filter || count(k) > 0);
+  $('filters').hidden = items.length === 0;
+  $('filters').replaceChildren(...shown.map(([k, label]) => el('button', {
     type: 'button', 'aria-pressed': String(filter === k), onclick: () => { filter = k; render(); },
   }, `${label} ${count(k)}`)));
 }
@@ -52,11 +55,15 @@ function renderRows() {
       type: 'button', class: 'trow item', role: 'row', 'aria-current': String(selected === rec.id),
       onclick: () => { location.hash = `r=${rec.id}`; },
     },
-    el('div', { role: 'cell' }, el('b', {}, shortTitle(rec))),
-    el('div', { role: 'cell', class: 'date' }, fmtDate(rec.createdAt)),
-    el('div', { role: 'cell' }, names.length ? `${names.join('・')}（${names.length}人）` : 'まだなし'),
-    el('div', { role: 'cell' }, rec.deadline || '—'),
-    el('div', { role: 'cell' }, el('span', { class: `badge ${st.cls}` }, st.label)));
+    el('div', { role: 'cell', 'data-col': 'title' }, el('b', {}, shortTitle(rec))),
+    el('div', { role: 'cell', 'data-col': 'date', class: 'date' }, fmtDate(rec.createdAt)),
+    el('div', { role: 'cell', 'data-col': 'who' }, names.length ? `${names.join('・')}（${names.length}人）` : 'まだなし'),
+    el('div', { role: 'cell', 'data-col': 'deadline' }, rec.deadline || '—'),
+    el('div', { role: 'cell', 'data-col': 'status' }, el('span', { class: `badge ${st.cls}` }, st.label)),
+    // スマホでは列を出さず、この1行にまとめる
+    el('div', { 'data-col': 'meta', 'aria-hidden': 'true' },
+      [`${fmtDate(rec.createdAt)} 依頼`, rec.deadline ? `${rec.deadline}まで` : '', names.length ? `返信：${names.join('・')}` : '']
+        .filter(Boolean).join(' ・ ')));
   }));
 }
 
@@ -121,7 +128,7 @@ function renderReply(rec, r) {
           el('del', {}, '消した文字'), el('mark', { class: 'ins' }, '直した文字'))),
       node,
       el('div', { class: 'row' },
-        el('button', { type: 'button', class: 'btn primary', onclick: (e) => copyText(r.body, e.target) }, '修正後の本文をコピー'))));
+        el('button', { type: 'button', class: 'btn', onclick: (e) => copyText(r.body, e.target) }, '修正後の本文をコピー'))));
   }
   return card;
 }
@@ -154,16 +161,17 @@ function renderDetail() {
   }
   nodes.push(replies);
 
+  // 差し戻しがあるときは「直す」が次の一歩なので、そちらを黒い主ボタンにする
+  const fixFirst = st.key === 'back';
+  const doneBtn = el('button', {
+    type: 'button', class: !rec.done && !fixFirst ? 'btn primary' : 'btn', onclick: async () => { rec.done = !rec.done; await store.put(rec); render(); },
+  }, rec.done ? '完了を取り消す' : '完了にする');
+  // もう一度チェックは1つだけ。修正後の本文があればそれを、なければ元の本文をセルフチェックに戻す
+  const recheckBtn = el('button', { type: 'button', class: fixFirst ? 'btn primary' : 'btn', onclick: () => recheck(revised ? revised.body : rec.body) },
+    revised ? '修正後の本文で、もう一度チェック →' : '直して、もう一度チェック →');
   nodes.push(el('section', { class: 'next-step', 'aria-label': 'この依頼をどうするか' },
     el('h2', { class: 'section-h' }, 'この依頼をどうするか'),
-    el('div', { class: 'row' },
-      el('button', {
-        type: 'button', class: rec.done ? 'btn' : 'btn primary', onclick: async () => { rec.done = !rec.done; await store.put(rec); render(); },
-      }, rec.done ? '完了を取り消す' : '完了にする'),
-      // もう一度チェックは1つだけ。修正後の本文があればそれを、なければ元の本文をセルフチェックに戻す
-      el('button', { type: 'button', class: 'btn', onclick: () => recheck(revised ? revised.body : rec.body) },
-        revised ? '修正後の本文で、もう一度チェック →' : '直して、もう一度チェック →')),
-    el('p', { class: 'note' }, '「完了」にするのは依頼した本人です。'),
+    el('div', { class: 'row' }, ...(fixFirst ? [recheckBtn, doneBtn] : [doneBtn, recheckBtn])),
     el('div', { class: 'danger-zone' },
       el('button', { type: 'button', class: 'link-danger', onclick: () => remove(rec) }, 'この依頼を削除する'),
       el('span', { class: 'note' }, '削除すると返信も消え、確認用リンクは開けなくなります。'))));
@@ -234,30 +242,6 @@ async function sync() {
 }
 
 $('reload').addEventListener('click', sync);
-$('export').addEventListener('click', () => {
-  const blob = new Blob([JSON.stringify({ v: 1, exportedAt: Date.now(), items }, null, 1)], { type: 'application/json' });
-  const a = el('a', { href: URL.createObjectURL(blob), download: `kosei-check-${new Date().toISOString().slice(0, 10)}.json` });
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-});
-$('import').addEventListener('change', async (e) => {
-  const file = e.target.files[0];
-  if (!file) return;
-  try {
-    const data = JSON.parse(await file.text());
-    let n = 0;
-    for (const rec of data.items || []) {
-      if (rec && rec.id && rec.key && rec.ownerToken) { await store.put(rec); n += 1; }
-    }
-    alert(`${n}件を読み込みました`);
-    await reloadLocal();
-    sync();
-  } catch {
-    alert('読み込めませんでした。書き出したファイルを選んでください。');
-  }
-  e.target.value = '';
-});
-
 if (!api.hasServer()) $('no-server').hidden = false;
 await reloadLocal();
 sync();

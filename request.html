@@ -48,20 +48,9 @@
         <label for="points">気になっているポイント・見てほしいポイント</label>
         <textarea id="points" placeholder="・日程（曜日）が合っているか&#10;・宛名の漢字が正しいか"></textarea>
       </div>
-      <button type="button" id="make" class="btn primary">確認用リンクを作る</button>
-
-      <div id="result" hidden>
-        <div class="row center">
-          <h2 class="h">貼り付けるメッセージ</h2>
-          <span class="note">Teams・メールなど、送り方は自由です</span>
-          <button type="button" id="copy-msg" class="btn small ml-auto">コピー</button>
-        </div>
-        <div id="msg" class="msg-box"></div>
-      </div>
-
       <div class="card">
         <label class="check"><input type="checkbox" id="use-pw"> パスワードを付ける</label>
-        <div id="pw-off" class="note">オフ：リンクを知っている人なら開けます</div>
+        <div id="pw-off" class="note">付けないと、リンクを知っている人なら開けます</div>
         <div id="pw-on" hidden>
           <div class="row center">
             <span id="pw" class="pw"></span>
@@ -72,7 +61,16 @@
         </div>
       </div>
 
-      <a href="list.html" class="btn block">依頼一覧へ</a>
+      <button type="button" id="make" class="btn primary large">確認用リンクを作る</button>
+
+      <div id="result" class="result" hidden>
+        <p class="done-note">✓ リンクができました。依頼一覧にも追加しました。</p>
+        <h2 class="h">確認する人に送るメッセージ</h2>
+        <div id="msg" class="msg-box"></div>
+        <button type="button" id="copy-msg" class="btn primary">メッセージをコピー</button>
+        <p class="note">Teams・メールなどに貼り付けて送ってください。上の設定を変えると、リンクを作り直します。</p>
+        <a href="list.html" class="btn block">依頼一覧を見る</a>
+      </div>
     </section>
   </div>
 </main>

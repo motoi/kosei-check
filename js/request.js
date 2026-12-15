@@ -45,6 +45,7 @@ function invalidate() {
   }
   made = null;
   $('result').hidden = true;
+  $('make').hidden = false;
   $('make').textContent = '確認用リンクを作る';
   $('make').disabled = false;
 }
@@ -86,7 +87,8 @@ $('make').addEventListener('click', async () => {
     made = r;
     $('msg').textContent = message(link);
     $('result').hidden = false;
-    btn.textContent = 'リンクができました（依頼一覧に追加済み）';
+    btn.hidden = true;
+    $('copy-msg').focus();
   } catch (e) {
     btn.disabled = false;
     btn.textContent = '確認用リンクを作る';

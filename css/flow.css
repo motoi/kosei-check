@@ -61,27 +61,21 @@
 .block-row { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
 .block-h { margin: 0; font-size: var(--t-sm); font-weight: 700; color: var(--ink-2); }
 .comment { margin: 0; padding: 12px 16px; background: var(--ground); border-left: 4px solid var(--ink); border-radius: 0 6px 6px 0; font-size: var(--t-md); line-height: 1.8; white-space: pre-wrap; }
-.legend { display: inline-flex; gap: 12px; font-size: var(--t-xs); color: var(--ink-2); }
+.block-row .legend { display: inline-flex; gap: 12px; font-size: var(--t-xs); color: var(--ink-2); }
 .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .cmp-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .cmp-h { font-size: var(--t-xs); color: var(--ink-2); font-weight: 700; }
 .cmp-text { border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; white-space: pre-wrap; line-height: 1.9; font-size: var(--t-md); font-weight: 400; overflow-wrap: anywhere; }
 .cmp-text.before { background: var(--ground); color: var(--ink-2); }
 .cmp-text.after { background: var(--paper); user-select: text; }
-.detail del, .legend del { color: var(--ink-3); text-decoration: line-through 1.5px; }
-.detail mark.ins, .legend mark.ins { background: var(--mark); color: var(--ink); padding: 0 1px; border-radius: 2px; }
+.detail del, .block-row .legend del { color: var(--ink-3); text-decoration: line-through 1.5px; }
+.detail mark.ins, .block-row .legend mark.ins { background: var(--mark); color: var(--ink); padding: 0 1px; border-radius: 2px; }
 .next-step { display: flex; flex-direction: column; gap: 12px; }
 .danger-zone { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
 .link-danger { font: inherit; font-size: var(--t-sm); background: none; border: 0; padding: 0; color: var(--ink-2); text-decoration: underline; cursor: pointer; }
 .link-danger:hover { color: var(--ink); }
 @media (max-width: 760px) { .cmp { grid-template-columns: 1fr; } }
 
-/* 共通バッジ（style.css 側に用意されたらそちらが優先される想定の控えめな既定） */
-.badge { display: inline-block; white-space: nowrap; font-size: 13px; padding: 2px 10px; border-radius: 999px; border: 1px solid #888; }
-.badge.ok { background: #222; color: #fff; border-color: #222; }
-.badge.back { border: 2px solid #222; font-weight: 700; }
-.badge.wait { border-style: dashed; color: #555; }
-.badge.expired, .badge.done { color: #555; background: #f4f4f4; }
 .row.center { align-items: center; }
 .ml-auto { margin-left: auto; }
 .btn.block { display: flex; width: 100%; text-align: center; }
@@ -96,4 +90,26 @@ details.card summary { cursor: pointer; font-weight: 700; }
 .help-sec { display: flex; flex-direction: column; gap: 10px; padding-top: 8px; }
 .help-sec img { width: 100%; height: auto; border: 1px solid #ccc; border-radius: 8px; }
 .help-sec ul, .help-sec ol, .toc ol { margin: 0; padding-left: 1.4em; font-size: 16px; line-height: 1.9; }
-#req-info { flex: 1 1 240px; min-width: 0; }
+
+/* 確認依頼：作ったあとのメッセージ */
+.result { display: flex; flex-direction: column; gap: 10px; }
+.result .btn.primary { min-height: var(--h-lg); font-size: var(--t-lg); }
+.done-note { margin: 0; font-weight: 700; }
+
+/* 校正者画面：依頼の見出し */
+.req-head { display: flex; flex-direction: column; gap: 4px; }
+.req-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--t-sm); color: var(--ink-2); }
+.req-meta b { color: var(--ink); }
+
+.trow > [data-col="meta"] { display: none; }
+/* スマホ：一覧の行をカードにする（列を横にスクロールしないと状態が見えないため） */
+@media (max-width: 700px) {
+  .page { padding: 16px; }
+  .table { overflow-x: visible; }
+  .trow.head { display: none; }
+  .trow { min-width: 0; grid-template-columns: 1fr auto; grid-template-areas: "title status" "meta meta"; row-gap: 4px; }
+  .trow > [data-col="title"] { grid-area: title; }
+  .trow > [data-col="status"] { grid-area: status; }
+  .trow > [data-col="date"], .trow > [data-col="who"], .trow > [data-col="deadline"] { display: none; }
+  .trow > [data-col="meta"] { grid-area: meta; display: block; font-size: var(--t-sm); color: var(--ink-2); }
+}

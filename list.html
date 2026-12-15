@@ -30,19 +30,11 @@
       </div>
       <div id="filters" class="filters" role="group" aria-label="しぼりこみ"></div>
       <div class="table" role="table" aria-label="依頼">
-        <div class="trow head" role="row"><div>件名</div><div>依頼日</div><div>返信した人</div><div>期限</div><div>状態</div></div>
+        <div class="trow head" role="row"><div>件名</div><div>依頼日</div><div>返信した人</div><div>いつまでに</div><div>状態</div></div>
         <div id="rows"></div>
       </div>
       <p id="empty" class="empty" hidden>まだ依頼はありません。<a href="./">セルフチェック</a>から依頼を出すと、ここに並びます。</p>
-      <details class="card">
-        <summary>別のPCやブラウザに一覧を引き継ぐ</summary>
-        <p class="note">書き出したファイルには、依頼を開くための鍵と本文が入っています。人に渡したり共有フォルダに置いたりせず、移したら消してください。手順は<a href="backup.html">保存と復元</a>にあります。</p>
-        <div class="row">
-          <button type="button" id="export" class="btn small">一覧を書き出す</button>
-          <label class="btn small ghost" for="import">書き出したファイルを読み込む</label>
-          <input type="file" id="import" accept="application/json" class="visually-hidden">
-        </div>
-      </details>
+      <p class="note">別のPCやブラウザに一覧を移すときは「<a href="backup.html">保存と復元</a>」へ。</p>
     </section>
     <section class="col-side" aria-label="選んだ依頼">
       <div id="detail" class="detail"><p class="empty">左の一覧から依頼を選んでください</p></div>
